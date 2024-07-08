@@ -3,7 +3,7 @@ Welcome to the TNL's tutorial wiki!
 So far, we have guides for: 
 
 R skills
-1. Using GGPlot
+1. [Using GGPLOT](https://github.com/TNL-MCSA/Tutorials/wiki/GGPLOT-guide-for-R)
 2. Regressions and mediations
 
 Using Bash
