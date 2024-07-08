@@ -1,4 +1,13 @@
-Rationale
+## Rationale
+
+For loops allow you to perform operations on all objects that correspond to your criteria. This is a very efficient way of, for example, processing neuroimaging data.
+For loops require you to first define the objects you're interested in (eg. all MK6240 images).  
+In BASH, this usually means using something in the file's name to identify it. 
+Using MINC functions, you can name an output based on the input. However, this process is based on the length of the file names, so this only works well if the files are named consistently. Ideally, all IDs should be the exact same length to allow you to name the outputs efficiently. 
+Also, I recommend all of your files either be in the same folder or be nested into a subject folder. 
+Your folder could therefore look like this:
+
+`PersonalFolder/MK/SUVR/`
 
 ## Basic for loop structure
 
