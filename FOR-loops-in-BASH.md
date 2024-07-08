@@ -42,6 +42,15 @@ FOR loops are also super useful to collect and move files around. For example:
 	done
 
 Adding one character to a file name to make it longer: 
+!!! If you modify a file like this, I recommend you run it with the echo function first to see if it's well built.
+
+	for i in MRT*.mnc ; #Collecting all files with "MRT" in the ID
+	do echo mv $i "${i:0:7}"O"${i:7:100}" ; #Adding an "O" at the end of the ID to bring it to 8 characters long
+	done
+	#output (1 line per file):
+	mv MRT6123_segmented_labels.mnc MRT6123O_segmented_labels.mnc
+
+The function looks good, we can now run it:
 
 	for i in MRT*.mnc ; #Collecting all files with "MRT" in the ID
 	do mv $i "${i:0:7}"O"${i:7:100}" ; #Adding an "O" at the end of the ID to bring it to 8 characters long
