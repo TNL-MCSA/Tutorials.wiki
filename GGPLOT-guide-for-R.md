@@ -1,4 +1,4 @@
-## Table of contents: 
+## Table of contents 
 1. Packages used
 2. Data preparation
 3. Scatterplot
