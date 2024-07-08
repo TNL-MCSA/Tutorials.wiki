@@ -22,18 +22,49 @@ The order of the independent variables doesn't change anything
      Model1 <- lm(AB_Jack~Braak1+ApoE4+Age+sex , data=data3)
      m1<-summary(Model1)
 
-The lines you should pay attention to are the ones starting with your independent variable names. 
-You can consider that they have been corrected for all other independent variables included in the model.
-You can perform interaction analyses by joining 2 or more variables with "*" `(lm(var1~var2*var3+var2+var3, data=data)`
+Output for m1:
+
+     Call:
+     lm(formula = AB_Jack ~ Braak1 + ApoE4 + Age + sex, data = data3)
+     
+     Residuals:
+          Min       1Q   Median       3Q      Max 
+     -0.90695 -0.19775 -0.05647  0.13575  0.91952 
+     
+     Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+     (Intercept) -0.161241   0.333614  -0.483  0.62959    
+     Braak1       0.556425   0.041041  13.558  < 2e-16 ***
+     ApoE41       0.026035   0.057214   0.455  0.64975    
+     Age          0.014212   0.004512   3.150  0.00198 ** 
+     sexM         0.051209   0.051036   1.003  0.31732    
+     ---
+     Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+     
+     Residual standard error: 0.3038 on 147 degrees of freedom
+       (21 observations effacées parce que manquantes)
+     Multiple R-squared:  0.6051,	Adjusted R-squared:  0.5944 
+     F-statistic: 56.32 on 4 and 147 DF,  p-value: < 2.2e-16
+
+The lines you should pay attention to are the ones starting with your independent variable names (here: Braak1).  
+You can consider that they have been corrected for all other independent variables included in the model.  
+You can perform interaction analyses by joining 2 or more variables with "*"   
+`(lm(var1~var2*var3+var2+var3, data=data)`  
 parameter confidence intervals can be obtained using `confint()`
 
 **Storing LM parameters**
 
-Parameters such as p-values can be stored in a matrix to be summarized later. Just use the coordinates of the coefficient you want.
+Parameters such as p-values can be stored in a matrix to be summarized later. Just use the coordinates of the coefficient you want. Here, we want the parameter on line #2 and column #4
 
      pvalue_Amy<-c(m1$coefficients[2,4],m2$coefficients[2,4],m3$coefficients[2,4],m4$coefficients[2,4],m5$coefficients[2,4])
           #For example, this is useful to perform FDR correction on your p-values when performing many analyses
      pvalue_Amy_FDR <- p.adjust(pvalue_Amy, method = "fdr")
+     pvalue_Amy
+     output:
+     [1] 0.68134461 0.34078715 0.01992650 0.50145910 0.08192144
+     pvalue_Amy_FDR
+     output:
+     [1] 0.68134461 0.56797858 0.09963251 0.62682387 0.20480359
 
 **Calculate effect sizes**
 
@@ -41,13 +72,28 @@ The basic package for regression effect sizes is this: `lm.beta(Model1)`
 
      A <- effectsize(Model1) #This function is useful when the effect size you need is not just a beta, such as for ANOVA/ANCOVA
 
-To store the effect sizes like we did with the p-values
+Output:
+
+     > A
+     # Standardization method: refit
+     
+     Parameter   | Std. Coef. |         95% CI
+     -----------------------------------------
+     (Intercept) |       0.19 | [-0.07,  0.44]
+     AB_Jack     |      -0.04 | [-0.23,  0.15]
+     ApoE41      |      -0.61 | [-1.01, -0.21]
+     Age         |      -0.17 | [-0.36,  0.01]
+     sexM        |       0.07 | [-0.30,  0.45]
+
+To store the effect sizes like we did with the p-values (Here, we want line #2, column #2). Some trial and error might be needed.
 
      beta_Amy<-c(A[2,2],B[2,2],C[2,2],D[2,2],E[2,2])
+     > beta_Amy
+     [1] -0.03904966 -0.09407310 -0.21374795 -0.06225126 -0.15826004
 
 **Compare correlations to one another**
 
-for this, you need to remove all covariates. I recommend you obtain the data residualized for your covariates using something like this:
+for this, you first need to remove all covariates. I recommend you obtain the data residualized for your covariates using something like this:
 
      data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))
      data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))
