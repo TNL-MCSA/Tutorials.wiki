@@ -121,7 +121,8 @@ Here, we compare different groups to one another
           #To overlay individual datapoints over the bars. You may resize them or change the shape.
       stat_summary(fun.data=mean_cl_boot, geom="errorbar", width=0.3, size = .8)+
           #To add errorbars
-      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages of AD")+
+      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+
+                       ggtitle("Insoluble FLNA by clinicopathologic stages of AD")+
       annotate(geom="text", x=.8, y=3900, label= "ρ = .386*", size = 7)+
       theme(legend.position = "none",
             plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
@@ -148,7 +149,8 @@ Here, we compare different groups to one another
       geom_point(shape=18, size=2, position=position_jitterdodge(jitter.width = .6, dodge.width = .9))+ 
         #position_jitterdodge is to split the individual data points of each fill categories into different columns 
       stat_summary(fun.data=mean_cl_boot, geom="errorbar", position=position_dodge(.9), width=0.3, size = .8)+
-      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages & APOE")+
+      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+
+                       ggtitle("Insoluble FLNA by clinicopathologic stages & APOE")+
       theme(legend.position = "right",
             plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
       theme(plot.title = element_text(hjust = 0.5)) +
