@@ -62,6 +62,8 @@ If there are missing data, you may add ", na.action=na.exclude" at the end of ea
           #These are the characteristics of your text throughout the figure. You can adjust their position, color, etc.
       coord_cartesian(ylim = c(-0.3, 0.4)) #if you need to specify the limits of your graph
 
+<img width="415" alt="Scatterplot" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/7aa928b3-43e3-41f4-80f3-08cc95a8b2d9">
+
 
 ## 4 Boxplots
 
@@ -221,14 +223,17 @@ I had to do a lot of trial and error here, with a lot of weird things happening 
 	myBreaks <- c(seq(-0.5, -0.1, length.out=ceiling(5)), seq(-0.099, 0.099, length.out=1),
 	              seq(0.1, 0.5, length.out=floor(5)))
 
-**The last step is to put all of the elements together. **
+**The last step is to put all of the elements together.**
 Here I used ComplexHeatmaps because of the extra functionality, and I used it using the syntax of the pheatmap package because it offers additional options. Cell size was fixed to better adjust the figure size.
 
 	p1<-ComplexHeatmap::pheatmap(RegMat1, cluster_rows = FALSE, cluster_cols = FALSE, color = myColor, 
 	                             breaks = myBreaks, display_numbers = TRUE, fontsize_number = 12, 
 	                             column_names_side = c("top"), row_names_side = c("left"),
 	                             name = "STD Beta", fontsize = 12, border_color = NA, 
-	                             cellwidth = 50, cellheight = 40, main = " \na)  Baseline PET SUVR with baseline   \n    hippocampal subfield volumes     ")
+	                             cellwidth = 50, cellheight = 40, 
+	                             main = " \na)  Baseline PET SUVR with baseline   \n    hippocampal subfield volumes     ")
+
+<img width="375" alt="Heatmap" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/6530e694-1afa-4a42-9c8f-80d348f4860f">
 
 ## 8 Arranging plots into a grid
 
@@ -243,6 +248,8 @@ Here, numbers 1 to 4 in the layout matrix are associated with the rank of the pl
 	ggsave('/path/to/the/figure/folder/Fig2.tiff',  plot = p0, scale = 2,  width = 1800,  height = 2100,  units = c("px"),  dpi = 300)
 	#This ggsave is particularly useful when you need a high DPI (for publication for example)
 
+<img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/f3f83a3b-1ef7-44fd-a41f-1ef4f96097a9">
+
 ## 9 special type of grid for heatmaps
 
 Heatmap objects must first be transformed into grob objects to fit into a grid.arrange
@@ -255,3 +262,4 @@ Heatmap objects must first be transformed into grob objects to fit into a grid.a
 	                   layout_matrix = rbind(c(1, 2, 3)),
 	                   top = text_grob("Regression heatmap of tau and amyloid-PET with hippocampal subfields", size = 20)
 	) 
+<img width="1200" alt="Heatmap_grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/dd9bed7d-fc9b-4b09-8464-b035866f8e7b">
