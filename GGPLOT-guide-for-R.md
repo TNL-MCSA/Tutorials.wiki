@@ -252,7 +252,7 @@ Here, numbers 1 to 4 in the layout matrix are associated with the rank of the pl
 <img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/81166aad-314f-419a-896a-0fcc841e0e4f">
 
 
-### special type of grid for heatmaps
+### Special type of grid for heatmaps
 
 Heatmap objects must first be transformed into grob objects to fit into a grid.arrange
 
