@@ -1,9 +1,10 @@
 Welcome to the TNL's tutorial wiki!
 
-So far, we have guides for: R skills
+So far, we have guides for: 
 
-Using GGPlot
-Regressions and mediations
+R skills
+1. Using GGPlot
+2. Regressions and mediations
+
 Using Bash
-
-FOR loops
+1. FOR loops
