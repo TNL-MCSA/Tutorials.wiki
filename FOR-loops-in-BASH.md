@@ -11,7 +11,9 @@ Your folder could therefore look like this:
 
 ## Basic for loop structure
 
-	for [VarName] in [criteria for the specific files you want] ; do [The command you want to be executed on all selected files] ; done
+	for [VarName] in [criteria for the specific files you want] ; 
+	do [The command you want to be executed on all selected files] ; 
+	done
 
 You refer to your file in the command using $VarName
 When creating a new file based on parts of the existing file name, you can use the file name using 
@@ -25,7 +27,10 @@ Example: Display a series of images on Display (they will open 1 at a time, and 
 Example: obtain the mean SUVR within a mask 
 File structure is [ID(7 character long)]/[ID+filetype]
 
-	for file in * ; do mincstats -mask ../WM_0.99_new.mnc -mask_binvalue 1 "${file:0:7}"/"${file:0:7}"-FEOBV-*avg_suv_autoreg_ST.mnc -mean ; done
+	for file in * ; 
+	do mincstats -mask ../WM_0.99_new.mnc -mask_binvalue 1 "${file:0:7}"/"${file:0:7}"-FEOBV-*avg_suv_autoreg_ST.mnc -mean ; 
+	done
+
 
 The output will be a series of SUVR values based on the file's alphabetical order
 
