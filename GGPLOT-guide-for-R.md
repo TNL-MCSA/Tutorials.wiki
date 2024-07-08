@@ -28,16 +28,16 @@ There are 2 steps to this: 1) residualize for covariates and 2) Add mean of the 
 
 **Step 1 of covariate correction example**
 
-   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))
-   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))
-   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))
+	data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))
+	data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))
+	data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))
 
 If there are missing data, you may add ", na.action=na.exclude" at the end of each line. However, missing data has to be removed before running step 2
 
 **Step 2 of covariate correction example**
 
-   M <- mean(data_tPa$AB_Jack)
-   data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M
+	M <- mean(data_tPa$AB_Jack)
+   	data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M
 
 ## 3 Basic script example: A scatterplot
 
@@ -164,92 +164,92 @@ Here, we compare different groups to one another
 Default ROC plots with pROC can be inputted into ggroc, which generates objects of the saame nature as ggplot outputs.
 **Step 1: Create the ROC objects and put them into a list**
 
-roci<-list()
-roci[["MCI"]] <- roc(data$MCIAUC,data$iFilA.wt_res)
-roci[["NCI"]] <- roc(data$CNAUC,data$iFilA.wt_res)
-roci[["All"]] <- roc(data$ABCAUC,data$iFilA.wt_res)
+    roci<-list()
+    roci[["MCI"]] <- roc(data$MCIAUC,data$iFilA.wt_res)
+    roci[["NCI"]] <- roc(data$CNAUC,data$iFilA.wt_res)
+    roci[["All"]] <- roc(data$ABCAUC,data$iFilA.wt_res)
 
 
 **Step 2: Generate the plot using the list of ROCs**
 
-`p1<-ggroc(roci, size=1)+`
-  `geom_abline(intercept=1,slope=1)+`
-  `labs(tag = "A")+`
-  `theme_classic() +ggtitle("AD detection by insoluble Filamin A")+ `
-  `theme(plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ `
-  `theme(plot.title = element_text(hjust = 0.5)) +`
-  `annotate(geom="text", x=0.122, y=.54, label= "AUC = .818*", size = 7)+`
-  `annotate(geom="text", x=0.133, y=.495, label= "AUC = .556", size = 7)+`
-  `annotate(geom="text", x=0.12, y=.45, label= "AUC = .727*", size = 7)+ #coordinates will need to be adjusted depending on the figure size`
-  `theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_blank(), legend.text=element_text(size = 20)) +`
-  `theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),`
-        `axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),`
-        `axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),`
-        `axis.title.y = element_text(color = "grey20", size = 20, angle = 90, hjust = .5, vjust = 0, face = "bold"))`
+	p1<-ggroc(roci, size=1)+
+	  geom_abline(intercept=1,slope=1)+
+	  labs(tag = "A")+
+	  theme_classic() +ggtitle("AD detection by insoluble Filamin A")+ 
+	  theme(plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
+	  theme(plot.title = element_text(hjust = 0.5)) +
+	  annotate(geom="text", x=0.122, y=.54, label= "AUC = .818*", size = 7)+
+	  annotate(geom="text", x=0.133, y=.495, label= "AUC = .556", size = 7)+
+	  annotate(geom="text", x=0.12, y=.45, label= "AUC = .727*", size = 7)+ #coordinates will need to be adjusted depending on the figure size
+	  theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_blank(), legend.text=element_text(size = 20)) +
+	  theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),
+	        axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
+	        axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
+	        axis.title.y = element_text(color = "grey20", size = 20, angle = 90, hjust = .5, vjust = 0, face = "bold"))
 
 ## 7 A heatmap plot
 
-This plot is different because it plots values obtained from the data. They are not found in the data itself. Here, I created a CSV file of 
-regression results that looks like this: 
+This plot is different because it plots values obtained from the data. They are not found in the data itself. 
+**Step 1 is to created a CSV file of regression results that looks like this: **
 
-`	        Amyloid-PET	  Braak 1 tau	  Braak 2 tau	  Braak 3 tau`
-`Left CA1	-0.03904966	  -0.06382974	  -0.03046591	  0.05466574`
-`Right CA1	-0.23329494	  -0.21828464	  -0.16341319	  -0.09826552`
-`Left CA2/CA3	-0.0940731	  -0.09515193	  -0.07504647	  -0.16213403`
-`Right CA2/CA3	-0.1780232	  -0.1194428	  -0.1133248	  -0.18880813`
-`Left DG	-0.21374795	  -0.21778841	  -0.23151909	  -0.21443269`
-`Right DG	-0.3112549	  -0.29603521	  -0.28034264	  -0.29740854`
-`Left sub    	-0.06225126	  -0.13241333	  -0.1837268	  -0.15344105`
-`Right sub    	-0.32845427	  -0.32064072	  -0.32701141	  -0.26208623`
-`Left SRLM	-0.15826004	  -0.20863016	  -0.17782254	  -0.19753768`
-`Right SRLM	-0.33523554	  -0.28892321	  -0.22910347	  -0.24390613`
+		        Amyloid-PET	  Braak 1 tau	  Braak 2 tau	  Braak 3 tau
+	Left CA1	-0.03904966	  -0.06382974	  -0.03046591	  0.05466574
+	Right CA1	-0.23329494	  -0.21828464	  -0.16341319	  -0.09826552
+	Left CA2/CA3	-0.0940731	  -0.09515193	  -0.07504647	  -0.16213403
+	Right CA2/CA3	-0.1780232	  -0.1194428	  -0.1133248	  -0.18880813
+	Left DG		-0.21374795	  -0.21778841	  -0.23151909	  -0.21443269
+	Right DG	-0.3112549	  -0.29603521	  -0.28034264	  -0.29740854
+	Left sub    	-0.06225126	  -0.13241333	  -0.1837268	  -0.15344105
+	Right sub    	-0.32845427	  -0.32064072	  -0.32701141	  -0.26208623
+	Left SRLM	-0.15826004	  -0.20863016	  -0.17782254	  -0.19753768
+	Right SRLM	-0.33523554	  -0.28892321	  -0.22910347	  -0.24390613
 
 **Step 2 is to load and format the data so that the column names are properly recognized as such **
 
-`RegMat1<- read.csv('/Users/eaumo/Desktop/Labo_PRN/Article 2/Figures, tables & supplementary material/Hidden/Reg_CS.csv')`
-`RegMat1<- column_to_rownames(RegMat1, var="X")`
-`RegMat1 <- as.matrix(RegMat1)`
-`colnames(RegMat1) <- gsub("\\.", " ", colnames(RegMat1))`
+	RegMat1<- read.csv('/Users/eaumo/Desktop/Labo_PRN/Article 2/Figures, tables & supplementary material/Hidden/Reg_CS.csv')
+	RegMat1<- column_to_rownames(RegMat1, var="X")
+	RegMat1 <- as.matrix(RegMat1)
+	colnames(RegMat1) <- gsub("\\.", " ", colnames(RegMat1))
 
 **The next step is to create a color scale.** 
 I had to do a lot of trial and error here, with a lot of weird things happening to the color intervals, so this section might not be ideal.
 
-`paletteLength <- 8`
-`myColor <- colorRampPalette(c("red", "white", "white", "blue"))(paletteLength)`
-`myBreaks <- c(seq(-0.5, -0.1, length.out=ceiling(5)), seq(-0.099, 0.099, length.out=1),`
-              `seq(0.1, 0.5, length.out=floor(5)))`
+	paletteLength <- 8
+	myColor <- colorRampPalette(c("red", "white", "white", "blue"))(paletteLength)
+	myBreaks <- c(seq(-0.5, -0.1, length.out=ceiling(5)), seq(-0.099, 0.099, length.out=1),
+	              seq(0.1, 0.5, length.out=floor(5)))
 
 **The last step is to put all of the elements together. **
 Here I used ComplexHeatmaps because of the extra functionality, and I used it using the syntax of the pheatmap package because it offers additional options. Cell size was fixed to better adjust the figure size.
 
-`p1<-ComplexHeatmap::pheatmap(RegMat1, cluster_rows = FALSE, cluster_cols = FALSE, color = myColor, `
-                             `breaks = myBreaks, display_numbers = TRUE, fontsize_number = 12, `
-                             `column_names_side = c("top"), row_names_side = c("left"),`
-                             `name = "STD Beta", fontsize = 12, border_color = NA, `
-                             `cellwidth = 50, cellheight = 40, main = " \na)  Baseline PET SUVR with baseline   \n    hippocampal subfield volumes     ")`
+	p1<-ComplexHeatmap::pheatmap(RegMat1, cluster_rows = FALSE, cluster_cols = FALSE, color = myColor, 
+	                             breaks = myBreaks, display_numbers = TRUE, fontsize_number = 12, 
+	                             column_names_side = c("top"), row_names_side = c("left"),
+	                             name = "STD Beta", fontsize = 12, border_color = NA, 
+	                             cellwidth = 50, cellheight = 40, main = " \na)  Baseline PET SUVR with baseline   \n    hippocampal subfield volumes     ")
 
 ## 8 Arranging plots into a grid
 
 Here, numbers 1 to 4 in the layout matrix are associated with the rank of the plots loaded (p1 = 1, p2 = 4, etc.)
 
-`p0 <- grid.arrange(p1, p4, p3, p2,`
-                   `widths = c(1,1.2), #to customize the width of the plots. Here, column 2 will be 20% wider than column 1`
-                   `layout_matrix = rbind(c(1, 2), `
-                                         `c(3, 4)),`
-                   `top = text_grob("Regression of tau-PET rates of change with baseline global amyloid-PET ", size = 25)`
-`)`
-`ggsave('/path/to/the/figure/folder/Fig2.tiff',  plot = p0, scale = 2,  width = 1800,  height = 2100,  units = c("px"),  dpi = 300)`
-`#This ggsave is particularly useful when you need a high DPI (for publication for example)`
+	p0 <- grid.arrange(p1, p4, p3, p2,
+	                   widths = c(1,1.2), #to customize the width of the plots. Here, column 2 will be 20% wider than column 1
+	                   layout_matrix = rbind(c(1, 2), 
+	                                         c(3, 4)),
+	                   top = text_grob("Regression of tau-PET rates of change with baseline global amyloid-PET ", size = 25)
+	)
+	ggsave('/path/to/the/figure/folder/Fig2.tiff',  plot = p0, scale = 2,  width = 1800,  height = 2100,  units = c("px"),  dpi = 300)
+	#This ggsave is particularly useful when you need a high DPI (for publication for example)
 
 ## 9 special type of grid for heatmaps
 
 Heatmap objects must first be transformed into grob objects to fit into a grid.arrange
 
-`grob1 = grid.grabExpr(draw(p1)) `
-`grob2 = grid.grabExpr(draw(p2)) `
-`grob3 = grid.grabExpr(draw(p3)) `
-
-`p0 <- grid.arrange(grob1, grob2, grob3, `
-                   `layout_matrix = rbind(c(1, 2, 3)),`
-                   `top = text_grob("Regression heatmap of tau and amyloid-PET with hippocampal subfields", size = 20)`
-`)`> 
+	grob1 = grid.grabExpr(draw(p1)) 
+	grob2 = grid.grabExpr(draw(p2)) 
+	grob3 = grid.grabExpr(draw(p3)) 
+	
+	p0 <- grid.arrange(grob1, grob2, grob3, 
+	                   layout_matrix = rbind(c(1, 2, 3)),
+	                   top = text_grob("Regression heatmap of tau and amyloid-PET with hippocampal subfields", size = 20)
+	) 
