@@ -34,6 +34,19 @@ File structure is [ID(7 character long)]/[ID+filetype]
 
 The output will be a series of SUVR values based on the file's alphabetical order
 
+FOR loops are also super useful to collect and move files around. For example:
+
+
+	for i in */*T2*.mnc ; #Collecting all T2 images in minc format nested 2 layers deeper than the current directory
+	do cp $i ../../../etienne/ ; #Copying all the images inside my folder
+	done
+
+Adding one character to a file name to make it longer: 
+
+	for i in MRT*/MRT*.mnc ; #Collecting all files with "MRT" in the ID
+	do mv $i "${i:0:7}"O/"${i:7:7}"O"${i:14:100}" ; #Adding an "O" at the end fo the ID to bring it to 8 characters long
+	done
+
 ## For loop with 2 variables
 
 You can add variables in your for loop that is generated based on the text output of a command within the loop using something like 
