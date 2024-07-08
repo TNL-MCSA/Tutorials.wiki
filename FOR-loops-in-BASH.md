@@ -15,6 +15,7 @@ Your folder could therefore look like this:
 
 You refer to your file in the command using $VarName
 When creating a new file based on parts of the existing file name, you can use the file name using 
+
 `${VarName:0:18} #using 18 characters starting from character 0`
 
 Example: Display a series of images on Display (they will open 1 at a time, and the next one will automatically open when you close the previous one)
