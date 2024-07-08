@@ -2,7 +2,7 @@
 1. Packages used
 2. Data preparation
 3. Scatterplot
-4. Boxplots
+44. Boxplots
 5. Barplot
 6. Multiple ROC plot
 7. Heatmaps
@@ -11,15 +11,15 @@
 
 ## 1 packages used here
 
-`library(ggplot2)`  
-`library(gplots)`  
-`library(grid) #to arrange several graphs into one grid`  
-`library(ggsignif) #for group comparison bars within plots`  
-`library(pROC) #for ROC`  
-`library(pheatmap) #for heatmaps`  
-`library(ComplexHeatmap) #other heatmap package`  
-`library(paletteer) #fun optional color palettes`  
-`library(RColorBrewer) #optional color package`  
+   library(ggplot2)
+   library(gplots)
+   library(grid) #to arrange several graphs into one grid
+   library(ggsignif) #for group comparison bars within plots
+   library(pROC) #for ROC
+   library(pheatmap) #for heatmaps
+   library(ComplexHeatmap) #other heatmap package
+   library(paletteer) #fun optional color palettes
+   library(RColorBrewer) #optional color package
 
 
 ## 2 Data preparation 
@@ -28,143 +28,147 @@ There are 2 steps to this: 1) residualize for covariates and 2) Add mean of the 
 
 **Step 1 of covariate correction example**
 
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))`  
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))`  
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))`  
+   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))
+   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))
+   data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))
 
 If there are missing data, you may add ", na.action=na.exclude" at the end of each line. However, missing data has to be removed before running step 2
 
 **Step 2 of covariate correction example**
 
-`M <- mean(data_tPa$AB_Jack)`  
-`data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M`
+   M <- mean(data_tPa$AB_Jack)
+   data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M
 
 ## 3 Basic script example: A scatterplot
 
-`p1 <- ggplot(data_tPa, aes(x=AB_Jack_resid2, y=Braak1_DP_resid2)) + `
-  `geom_point()+ #Here, points may be customized (shapes, color, etc), but variables for different shape/colors must be identified in the first line `
-  `geom_smooth(method='lm', color="black")+`
-    `#To add the regression line and the confidence interval`
-  `theme_classic() + #A minimalist theme, there are many others`
-  `ylab("Tau-PET rate of change") +xlab("Baseline global amyloid-PET SUVR")+ggtitle("Braak I")+`
-    `#To name the axies and the graph`
-  `theme(legend.position = "none")+ `
-  `annotate(geom="text", x=1.4, y=0.4, label= "β = 0.096, p = 0.383", size = 5)+ `
-      `#Adds text on the graph. The x and y coordinates for this need to be adjusted as needed`
-  `theme(plot.title = element_text(hjust = 0.5)) +`
-  `theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")`
-        `, legend.text=element_text(size = 15, face="bold")) +`
-  `theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),`
-        `axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),`
-        `axis.title.x = element_text(color = "grey20", size = 16, angle = 0, hjust = .5, vjust = 0, face = "bold"),`
-        `axis.title.y = element_text(color = "grey20", size = 16, angle = 90, hjust = .5, vjust = 1, face = "bold"),`
-        `plot.tag = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"))+`
-      `#These are the characteristics of your text throughout the figure. You can adjust their position, color, etc.`
-  `coord_cartesian(ylim = c(-0.3, 0.4)) #if you need to specify the limits of your graph`
+    p1 <- ggplot(data_tPa, aes(x=AB_Jack_resid2, y=Braak1_DP_resid2)) + 
+      geom_point()+ #Here, points may be customized (shapes, color, etc), but variables for different shape/colors must be identified in the first line 
+      geom_smooth(method='lm', color="black")+
+        #To add the regression line and the confidence interval
+      theme_classic() + #A minimalist theme, there are many others
+      ylab("Tau-PET rate of change") +xlab("Baseline global amyloid-PET SUVR")+ggtitle("Braak I")+
+        #To name the axies and the graph
+      theme(legend.position = "none")+ 
+      annotate(geom="text", x=1.4, y=0.4, label= "β = 0.096, p = 0.383", size = 5)+ 
+          #Adds text on the graph. The x and y coordinates for this need to be adjusted as needed
+      theme(plot.title = element_text(hjust = 0.5)) +
+      theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")
+            , legend.text=element_text(size = 15, face="bold")) +
+      theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),
+            axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
+            axis.title.x = element_text(color = "grey20", size = 16, angle = 0, hjust = .5, vjust = 0, face = "bold"),
+            axis.title.y = element_text(color = "grey20", size = 16, angle = 90, hjust = .5, vjust = 1, face = "bold"),
+            plot.tag = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"))+
+          #These are the characteristics of your text throughout the figure. You can adjust their position, color, etc.
+      coord_cartesian(ylim = c(-0.3, 0.4)) #if you need to specify the limits of your graph
+
 
 ## 4 Boxplots
 
 Let's start by obtaining p-values for group comparisons
 
-`result <- signif(pvalue_AmyTau_fdr[12], digits = 2) #See the regression guide to store p-values in a matrix`
-`df_p_val <- data.frame(`
-  `group1 = "0",`
-  `group2 = "1",`
-  `label = result`
-`)`
+    result <- signif(pvalue_AmyTau_fdr[12], digits = 2) #See the regression guide to store p-values in a matrix
+    df_p_val <- data.frame(
+      group1 = "0",
+      group2 = "1",
+      label = result
+    )
 
 Then, creating the graph itself
 
-`p3 <- ggplot(data_no_NA_left, aes(x=Tau_status, y=L_CA2CA3_resid2)) +`
-  `geom_boxplot(outlier.shape = NA)+`
-      `#It is very important to set outliers as NA if you want to include individual datapoints! Otherwise, outliers will look like datapoints.`
-  `geom_jitter(size = 0.4)+`
-      `#Adding individual datapoints. The jitter is so they can be aligned with the boxes within the right group.`
-  `scale_x_discrete(labels = c("T-", "T+"))+`
-      `#Renaming the data from "0"s and "1"s into something more specific and informative`
-  `add_pvalue(df_p_val,`
-             `xmin = "group1",`
-             `xmax = "group2",`
-             `label = "label",`
-             `y.position = 172, label.size = 3.8)+`
-      `#Here, we use the data specified above`
-  `theme_classic() +ylab("Volume (adjusted voxel count)") +xlab("")+ggtitle("Left CA2/CA3")+`
-  `theme(legend.position = "none", `
-        `plot.tag = element_text(color = "grey20", size = 10, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ `
-  `theme(plot.title = element_text(hjust = 0.5)) +`
-  `theme(plot.title = element_text(size = 12, face = "bold"), legend.title=element_text(size = 10, face="bold")`
-        `, legend.text=element_text(size = 10, face="bold")) +`
-  `theme(axis.text.x = element_text(color = "grey20", size = 10, angle = 0, hjust = 0.5, vjust = 0.5, face = "bold"),`
-        `axis.text.y = element_text(color = "grey20", size = 10, angle = 0, hjust = 1, vjust = 0, face = "bold"),`
-        `axis.title.x = element_text(color = "grey20", size = 10, angle = 0, hjust = 0.5, vjust = 0, face = "bold"),`
-        `axis.title.y = element_text(color = "grey20", size = 10, angle = 90, hjust = 0.5, vjust = 2, face = "bold")) +`
-  `coord_cartesian(ylim = c(75, 175))`
+    p3 <- ggplot(data_no_NA_left, aes(x=Tau_status, y=L_CA2CA3_resid2)) +
+      geom_boxplot(outlier.shape = NA)+
+          #It is very important to set outliers as NA if you want to include individual datapoints! Otherwise, outliers will look like datapoints.
+      geom_jitter(size = 0.4)+
+          #Adding individual datapoints. The jitter is so they can be aligned with the boxes within the right group.
+      scale_x_discrete(labels = c("T-", "T+"))+
+          #Renaming the data from "0"s and "1"s into something more specific and informative
+      add_pvalue(df_p_val,
+                 xmin = "group1",
+                 xmax = "group2",
+                 label = "label",
+                 y.position = 172, label.size = 3.8)+
+          #Here, we use the data specified above
+      theme_classic() +ylab("Volume (adjusted voxel count)") +xlab("")+ggtitle("Left CA2/CA3")+
+      theme(legend.position = "none", 
+            plot.tag = element_text(color = "grey20", size = 10, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
+      theme(plot.title = element_text(hjust = 0.5)) +
+      theme(plot.title = element_text(size = 12, face = "bold"), legend.title=element_text(size = 10, face="bold")
+            , legend.text=element_text(size = 10, face="bold")) +
+      theme(axis.text.x = element_text(color = "grey20", size = 10, angle = 0, hjust = 0.5, vjust = 0.5, face = "bold"),
+            axis.text.y = element_text(color = "grey20", size = 10, angle = 0, hjust = 1, vjust = 0, face = "bold"),
+            axis.title.x = element_text(color = "grey20", size = 10, angle = 0, hjust = 0.5, vjust = 0, face = "bold"),
+            axis.title.y = element_text(color = "grey20", size = 10, angle = 90, hjust = 0.5, vjust = 2, face = "bold")) +
+      coord_cartesian(ylim = c(75, 175))
 
 ## 5 Barplot
 
 Here, we compare different groups to one another
 
-`p2<-ggplot(data, aes(x= reorder(CogABC, CogABCNum), y=iFilA.wt_res, fill=CogABCNum2)) +`
-      `#reorder is to bring back CogABC (grouping) in the right order so that "AD dementia" is not first. Fill is for the color of the bar`
-  `stat_summary(fun.data=mean_sdl, geom="bar") +`
-  `labs(tag = "B")+ #Add a label to the upper left corner of the plot `
-  `scale_fill_paletteer_d("beyonce::X54")+ #This is the color palette I chose to identify the bars (fill). `
-      `#There are thousands you can choose from in the paletteer package. See https://github.com/EmilHvitfeldt/paletteer for more details`
-      `#You can also explore color palettes and obtain codes for plots here: https://r-graph-gallery.com/color-palette-finder`
-  `scale_x_discrete(labels = c("Non-AD", "Preclinical AD", "Prodromal AD", "AD dementia"))+ #Renaming the 4 CogABC categories`
-  `geom_signif(comparisons = list(c("NonAD", "AD+")),annotation = c("*"),y_position = 3400, size = 1, textsize = 7)+`
-  `geom_signif(comparisons = list(c("NonAD", "MCI+")),map_signif_level=TRUE,y_position = 3000, size = 1, textsize = 7)+`
-  `geom_signif(comparisons = list(c("NonAD", "CN+")),map_signif_level=TRUE,y_position = 2600, size = 1, textsize = 7)+`
-      `#Adding lines between 2 bars to specify if they are significantly different to one another. The names in "" are the groups in your dataframe`
-  `geom_jitter(shape=18, size=2)+ `
-      `#To overlay individual datapoints over the bars. You may resize them or change the shape.`
-  `stat_summary(fun.data=mean_cl_boot, geom="errorbar", width=0.3, size = .8)+`
-      `#To add errorbars`
-  `theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages of AD")+`
-  `annotate(geom="text", x=.8, y=3900, label= "ρ = .386*", size = 7)+`
-  `theme(legend.position = "none",`
-        `plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ `
-  `theme(plot.title = element_text(hjust = 0.5)) +`
-  `theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")`
-        `, legend.text=element_text(size = 15, face="bold")) +`
-  `theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),`
-        `axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),`
-        `axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),`
-        `axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))`
+    p2<-ggplot(data, aes(x= reorder(CogABC, CogABCNum), y=iFilA.wt_res, fill=CogABCNum2)) +
+          #reorder is to bring back CogABC (grouping) in the right order so that "AD dementia" is not first. Fill is for the color of the bar
+      stat_summary(fun.data=mean_sdl, geom="bar") +
+      labs(tag = "B")+ #Add a label to the upper left corner of the plot 
+      scale_fill_paletteer_d("beyonce::X54")+ #This is the color palette I chose to identify the bars (fill). 
+          #There are thousands you can choose from in the paletteer package. See https://github.com/EmilHvitfeldt/paletteer for more details
+          #You can also explore color palettes and obtain codes for plots here: https://r-graph-gallery.com/color-palette-finder
+      scale_x_discrete(labels = c("Non-AD", "Preclinical AD", "Prodromal AD", "AD dementia"))+ #Renaming the 4 CogABC categories
+      geom_signif(comparisons = list(c("NonAD", "AD+")),annotation = c("*"),y_position = 3400, size = 1, textsize = 7)+
+      geom_signif(comparisons = list(c("NonAD", "MCI+")),map_signif_level=TRUE,y_position = 3000, size = 1, textsize = 7)+
+      geom_signif(comparisons = list(c("NonAD", "CN+")),map_signif_level=TRUE,y_position = 2600, size = 1, textsize = 7)+
+          #Adding lines between 2 bars to specify if they are significantly different to one another. The names in "" are the groups in your dataframe
+      geom_jitter(shape=18, size=2)+ 
+          #To overlay individual datapoints over the bars. You may resize them or change the shape.
+      stat_summary(fun.data=mean_cl_boot, geom="errorbar", width=0.3, size = .8)+
+          #To add errorbars
+      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages of AD")+
+      annotate(geom="text", x=.8, y=3900, label= "ρ = .386*", size = 7)+
+      theme(legend.position = "none",
+            plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
+      theme(plot.title = element_text(hjust = 0.5)) +
+      theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")
+            , legend.text=element_text(size = 15, face="bold")) +
+      theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),
+            axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
+            axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
+            axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))
+
+
 
 ### A more complex example: a paired barplot
 
-`p2<-ggplot(data, aes(x= reorder(CogABC, CogABCNum), y=iFilA.wt_res, fill=ApoE4)) + `
-  `stat_summary(fun.data=mean_sdl, geom="bar", position=position_dodge()) + `
-      `#position_dodge is to split the CogABC groups into the 2 fill categories (ApoE4 carriers or not)`
-  `labs(tag = "B")+ `
-  `scale_fill_paletteer_d("beyonce::X54",name = "APOE ε4" ,breaks=c("0", "1"), `
-                         `labels=c("Noncarrier", "Carrier"))+ `
-    `#to define the color of the fill (ApoE) categories and switch the names from 0 or 1 to a proper name for the legend`
-  `scale_x_discrete(labels = c("Non-AD", "Preclinical AD", "Prodromal AD", "AD dementia"))+ #Renaming the 4 CogABC categories`
-  `geom_point(shape=18, size=2, position=position_jitterdodge(jitter.width = .6, dodge.width = .9))+ `
-    `#position_jitterdodge is to split the individual data points of each fill categories into different columns `
-  `stat_summary(fun.data=mean_cl_boot, geom="errorbar", position=position_dodge(.9), width=0.3, size = .8)+`
-  `theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages & APOE")+`
-  `theme(legend.position = "right",`
-        `plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ `
-  `theme(plot.title = element_text(hjust = 0.5)) +`
-  `theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")`
-        `, legend.text=element_text(size = 15, face="bold")) +`
-  `theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),`
-        `axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),`
-        `axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),`
-        `axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))`
+    p2<-ggplot(data, aes(x= reorder(CogABC, CogABCNum), y=iFilA.wt_res, fill=ApoE4)) + 
+      stat_summary(fun.data=mean_sdl, geom="bar", position=position_dodge()) + 
+          #position_dodge is to split the CogABC groups into the 2 fill categories (ApoE4 carriers or not)
+      labs(tag = "B")+ 
+      scale_fill_paletteer_d("beyonce::X54",name = "APOE ε4" ,breaks=c("0", "1"), 
+                             labels=c("Noncarrier", "Carrier"))+ 
+        #to define the color of the fill (ApoE) categories and switch the names from 0 or 1 to a proper name for the legend
+      scale_x_discrete(labels = c("Non-AD", "Preclinical AD", "Prodromal AD", "AD dementia"))+ #Renaming the 4 CogABC categories
+      geom_point(shape=18, size=2, position=position_jitterdodge(jitter.width = .6, dodge.width = .9))+ 
+        #position_jitterdodge is to split the individual data points of each fill categories into different columns 
+      stat_summary(fun.data=mean_cl_boot, geom="errorbar", position=position_dodge(.9), width=0.3, size = .8)+
+      theme_classic() +ylab("Predicted iFLNA relative optical density\n") +xlab("clinicopathologic stages of AD")+ggtitle("Insoluble FLNA by clinicopathologic stages & APOE")+
+      theme(legend.position = "right",
+            plot.tag = element_text(color = "grey20", size = 20, angle = 0, hjust = 1, vjust = 0, face = "bold"))+ 
+      theme(plot.title = element_text(hjust = 0.5)) +
+      theme(plot.title = element_text(size = 20, face = "bold"), legend.title=element_text(size = 15, face="bold")
+            , legend.text=element_text(size = 15, face="bold")) +
+      theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),
+            axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
+            axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
+            axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))
 
 ## 6 A plot with multiple ROCs
 
 Default ROC plots with pROC can be inputted into ggroc, which generates objects of the saame nature as ggplot outputs.
 **Step 1: Create the ROC objects and put them into a list**
 
-`roci<-list()`
-`roci[["MCI"]] <- roc(data$MCIAUC,data$iFilA.wt_res)`
-`roci[["NCI"]] <- roc(data$CNAUC,data$iFilA.wt_res)`
-`roci[["All"]] <- roc(data$ABCAUC,data$iFilA.wt_res)`
+roci<-list()
+roci[["MCI"]] <- roc(data$MCIAUC,data$iFilA.wt_res)
+roci[["NCI"]] <- roc(data$CNAUC,data$iFilA.wt_res)
+roci[["All"]] <- roc(data$ABCAUC,data$iFilA.wt_res)
+
 
 **Step 2: Generate the plot using the list of ROCs**
 
@@ -248,4 +252,4 @@ Heatmap objects must first be transformed into grob objects to fit into a grid.a
 `p0 <- grid.arrange(grob1, grob2, grob3, `
                    `layout_matrix = rbind(c(1, 2, 3)),`
                    `top = text_grob("Regression heatmap of tau and amyloid-PET with hippocampal subfields", size = 20)`
-`)`
+`)`> 
