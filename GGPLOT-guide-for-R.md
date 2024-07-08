@@ -81,7 +81,7 @@ Then, creating the graph itself
     p3 <- ggplot(data_no_NA_left, aes(x=Tau_status, y=L_CA2CA3_resid2)) +
       geom_boxplot(outlier.shape = NA)+
           #It is very important to set outliers as NA if you want to include individual datapoints! Otherwise, outliers will look like datapoints.
-      geom_jitter(size = 0.4)+
+      geom_jitter(size = 0.8)+
           #Adding individual datapoints. The jitter is so they can be aligned with the boxes within the right group.
       scale_x_discrete(labels = c("T-", "T+"))+
           #Renaming the data from "0"s and "1"s into something more specific and informative
@@ -102,6 +102,7 @@ Then, creating the graph itself
             axis.title.x = element_text(color = "grey20", size = 10, angle = 0, hjust = 0.5, vjust = 0, face = "bold"),
             axis.title.y = element_text(color = "grey20", size = 10, angle = 90, hjust = 0.5, vjust = 2, face = "bold")) +
       coord_cartesian(ylim = c(75, 175))
+<img width="415" alt="Boxplot" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/3749d806-a339-4afd-a7ed-9368826bd2a8">
 
 ## 5 Barplot
 
@@ -135,8 +136,7 @@ Here, we compare different groups to one another
             axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
             axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
             axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))
-
-
+<img width="600" alt="Barplot" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/6fc60f70-721e-4765-9f89-4ef5ce731288">
 
 ### A more complex example: a paired barplot
 
@@ -162,6 +162,7 @@ Here, we compare different groups to one another
             axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
             axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
             axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))
+
 
 ## 6 A plot with multiple ROCs
 
@@ -189,12 +190,14 @@ Default ROC plots with pROC can be inputted into ggroc, which generates objects 
 	  theme(axis.text.x = element_text(color = "grey20", size = 15, angle = 0, hjust = .5, vjust = .5, face = "bold"),
 	        axis.text.y = element_text(color = "grey20", size = 15, angle = 0, hjust = 1, vjust = 0, face = "bold"),
 	        axis.title.x = element_text(color = "grey20", size = 20, angle = 0, hjust = .5, vjust = 0, face = "bold"),
-	        axis.title.y = element_text(color = "grey20", size = 20, angle = 90, hjust = .5, vjust = 0, face = "bold"))
+        axis.title.y = element_text(color = "grey20", size = 20, angle = 90, hjust = .5, vjust = 0, face = "bold"))
+<img width="525" alt="ROC" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/e3771e41-7c1e-41ff-9c74-23ffa67dcf0d">
+
 
 ## 7 A heatmap plot
 
 This plot is different because it plots values obtained from the data. They are not found in the data itself. 
-**Step 1 is to created a CSV file of regression results that looks like this: **
+**Step 1 is to created a CSV file of regression results that looks like this:**
 
 		        Amyloid-PET	  Braak 1 tau	  Braak 2 tau	  Braak 3 tau
 	Left CA1	-0.03904966	  -0.06382974	  -0.03046591	  0.05466574
@@ -208,7 +211,7 @@ This plot is different because it plots values obtained from the data. They are 
 	Left SRLM	-0.15826004	  -0.20863016	  -0.17782254	  -0.19753768
 	Right SRLM	-0.33523554	  -0.28892321	  -0.22910347	  -0.24390613
 
-**Step 2 is to load and format the data so that the column names are properly recognized as such **
+**Step 2 is to load and format the data so that the column names are properly recognized as such**
 
 	RegMat1<- read.csv('/Users/eaumo/Desktop/Labo_PRN/Article 2/Figures, tables & supplementary material/Hidden/Reg_CS.csv')
 	RegMat1<- column_to_rownames(RegMat1, var="X")
@@ -247,8 +250,8 @@ Here, numbers 1 to 4 in the layout matrix are associated with the rank of the pl
 	)
 	ggsave('/path/to/the/figure/folder/Fig2.tiff',  plot = p0, scale = 2,  width = 1800,  height = 2100,  units = c("px"),  dpi = 300)
 	#This ggsave is particularly useful when you need a high DPI (for publication for example)
+<img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/81166aad-314f-419a-896a-0fcc841e0e4f">
 
-<img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/f3f83a3b-1ef7-44fd-a41f-1ef4f96097a9">
 
 ## 9 special type of grid for heatmaps
 
