@@ -43,8 +43,8 @@ FOR loops are also super useful to collect and move files around. For example:
 
 Adding one character to a file name to make it longer: 
 
-	for i in MRT*/MRT*.mnc ; #Collecting all files with "MRT" in the ID
-	do mv $i "${i:0:7}"O/"${i:7:7}"O"${i:14:100}" ; #Adding an "O" at the end fo the ID to bring it to 8 characters long
+	for i in MRT*.mnc ; #Collecting all files with "MRT" in the ID
+	do mv $i "${i:0:7}"O"${i:7:100}" ; #Adding an "O" at the end of the ID to bring it to 8 characters long
 	done
 
 ## For loop with 2 variables
