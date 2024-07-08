@@ -2,14 +2,13 @@
 1. Packages used
 2. Data preparation
 3. Scatterplot
-44. Boxplots
+4. Boxplots
 5. Barplot
 6. Multiple ROC plot
 7. Heatmaps
 8. Grid arrange and saving your file
-9. Special type of grid for heatmaps
 
-## 1 packages used here
+## 1. packages used here
 
    library(ggplot2)
    library(gplots)
@@ -22,7 +21,7 @@
    library(RColorBrewer) #optional color package
 
 
-## 2 Data preparation 
+## 2. Data preparation 
 I typically correct my variables for covariates used in the analyses that my graphs depict so that they are closer to the data in my analyses. 
 There are 2 steps to this: 1) residualize for covariates and 2) Add mean of the original variable to residuals to obtain corrected values
 
@@ -39,7 +38,7 @@ If there are missing data, you may add ", na.action=na.exclude" at the end of ea
 	M <- mean(data_tPa$AB_Jack)
    	data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M
 
-## 3 Basic script example: A scatterplot
+## 3. Basic script example: A scatterplot
 
     p1 <- ggplot(data_tPa, aes(x=AB_Jack_resid2, y=Braak1_DP_resid2)) + 
       geom_point()+ #Here, points may be customized (shapes, color, etc), but variables for different shape/colors must be identified in the first line 
@@ -65,7 +64,7 @@ If there are missing data, you may add ", na.action=na.exclude" at the end of ea
 <img width="415" alt="Scatterplot" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/7aa928b3-43e3-41f4-80f3-08cc95a8b2d9">
 
 
-## 4 Boxplots
+## 4. Boxplots
 
 Let's start by obtaining p-values for group comparisons
 
@@ -104,7 +103,7 @@ Then, creating the graph itself
       coord_cartesian(ylim = c(75, 175))
 <img width="415" alt="Boxplot" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/3749d806-a339-4afd-a7ed-9368826bd2a8">
 
-## 5 Barplot
+## 5. Barplot
 
 Here, we compare different groups to one another
 
@@ -164,7 +163,7 @@ Here, we compare different groups to one another
             axis.title.y = element_text(color = "grey20", size = 18, angle = 90, hjust = .5, vjust = 0, face = "bold"))
 
 
-## 6 A plot with multiple ROCs
+## 6. A plot with multiple ROCs
 
 Default ROC plots with pROC can be inputted into ggroc, which generates objects of the saame nature as ggplot outputs.
 **Step 1: Create the ROC objects and put them into a list**
@@ -194,7 +193,7 @@ Default ROC plots with pROC can be inputted into ggroc, which generates objects 
 <img width="525" alt="ROC" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/e3771e41-7c1e-41ff-9c74-23ffa67dcf0d">
 
 
-## 7 A heatmap plot
+## 7. A heatmap plot
 
 This plot is different because it plots values obtained from the data. They are not found in the data itself. 
 **Step 1 is to created a CSV file of regression results that looks like this:**
@@ -238,7 +237,7 @@ Here I used ComplexHeatmaps because of the extra functionality, and I used it us
 
 <img width="375" alt="Heatmap" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/6530e694-1afa-4a42-9c8f-80d348f4860f">
 
-## 8 Arranging plots into a grid
+## 8. Arranging plots into a grid
 
 Here, numbers 1 to 4 in the layout matrix are associated with the rank of the plots loaded (p1 = 1, p2 = 4, etc.)
 
@@ -253,7 +252,7 @@ Here, numbers 1 to 4 in the layout matrix are associated with the rank of the pl
 <img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/81166aad-314f-419a-896a-0fcc841e0e4f">
 
 
-## 9 special type of grid for heatmaps
+### special type of grid for heatmaps
 
 Heatmap objects must first be transformed into grob objects to fit into a grid.arrange
 
