@@ -90,17 +90,18 @@ For this, your criteria can be more lenient than p < 0.05. p < 0.1, or even 0.2 
 ## 4. Single mediation
 
 You will need to generate 2 linear models and plug them into the mediation model. Both LM need to be made using the same dataframe.
-LM number 1 is the predictor predicting the mediator. 
-LM number 2 is the mediator and the predictor predicting the dependent variable
+LM #1 is the predictor predicting the mediator. 
+LM #2 is the mediator and the predictor predicting the dependent variable
 
      A<-lm(L_CA1~Braak1+ApoE4+Age+edu+sex , data=data_BtR)
      A2<-lm(RAVLT7~L_CA1+Braak1+ApoE4+Age+edu+sex , data=data_BtR)
      med.out <- mediate(A, A2, treat = "Braak1", mediator = "L_CA1")
      summary(med.out)
 
-#The output will look like this:
+The output will look like this:  
+
        Causal Mediation Analysis 
-     
+       
        Quasi-Bayesian Confidence Intervals
      
                       Estimate   95% CI Lower   95% CI Upper   p-value    
@@ -122,62 +123,67 @@ but not the mediation effect (ACME). The total effect considers both the mediati
 
 ## 5. Multiple mediations
 
-#The prerequisites are the same as a single regression, but you include multiple mediators in the same model. 
-#I could only get it working by creating a new dataframe that includes the dependent variable, the predictor, the mediators and the covariates
-new_data <- subset(data_BtR, select = c(RAVLT7, Braak2, L_DG.CA4_resid1, 
-                                        R_DG.CA4_resid1, R_Sub_resid1, R_SRLM_resid1, Age, ApoE4, edu, sex))
+The prerequisites are the same as a single regression, but you include multiple mediators in the same model. 
+I could only get it working by creating a new dataframe that includes the dependent variable, the predictor, the mediators and the covariates
 
-x=new_data[,3:10] #This includes the covariates and mediators
-y<-data.frame(new_data[,1]) #defining the dependent variable
-pred <- new_data[, 2] #defining the predictor
-cova <- data.frame(
-  Age = new_data$Age,
-  ApoE4 = new_data$ApoE4,
-  edu = new_data$edu,
-  sex = new_data$sex) #Defining the covariates
+       new_data <- subset(data_BtR, select = c(RAVLT7, Braak2, L_DG.CA4_resid1, 
+                                               R_DG.CA4_resid1, R_Sub_resid1, R_SRLM_resid1, Age, ApoE4, edu, sex))
+       
+       x=new_data[,3:10] #This includes the covariates and mediators
+       y<-data.frame(new_data[,1]) #defining the dependent variable
+       pred <- new_data[, 2] #defining the predictor
+       cova <- data.frame(
+         Age = new_data$Age,
+         ApoE4 = new_data$ApoE4,
+         edu = new_data$edu,
+         sex = new_data$sex) #Defining the covariates
 
-med_results <- mma(
-  x = x,
-  y = y,
-  pred = pred,
-  mediator=1:4, #Based on X 
-  jointm = list(n=1,j1=1:4), #list of mediators to include in a joint mediator (j1). Here, all 4 mediators are included, but you can select just 2 or 3.
-  cova = cova,
-  n2=500 #This is the number of iterations of the model. 500 iterations will require at least 15 minutes. 
-         #You can start with 50 the first time to get an idea of the results.
-)
+Then, you can plug this new dataframe in an MMA function
 
-summary(med_results, bymed = FALSE)
+       med_results <- MMA(
+         x = x,
+         y = y,
+         pred = pred,
+         mediator=1:4, #Based on X 
+         jointm = list(n=1,j1=1:4), #list of mediators to include in a joint mediator (j1). 
+                                    #Here, all 4 mediators are included, but you can select just 2 or 3.
+         cova = cova,
+         n2=500 #This is the number of iterations of the model. 500 iterations will require at least 15 minutes. 
+                #You can start with 50 the first time to get an idea of the results.
+       )
+
+       summary(med_results, bymed = FALSE)
 
 #The output looks like this:
-  MMA Analysis: Estimated Mediation Effects Using GLM
-  For Predictor/Moderator at pred 
-  $total.effect
-        est      mean        sd      upbd      lwbd    upbd_q    lwbd_q upbd_bcbi lwbd_bcbi    upbd_b  lwbd_b  upbd_win  lwbd_win    p_norm    p_quan 
-     -6.839    -7.249     1.701    -3.916   -10.582    -4.403   -11.008    -4.133   -10.244    -3.059  -12.574    -4.474   -11.357     0.000     0.000 
+         MMA Analysis: Estimated Mediation Effects Using GLM
+         For Predictor/Moderator at pred 
+         $total.effect
+               est      mean        sd      upbd      lwbd    upbd_q    lwbd_q upbd_bcbi lwbd_bcbi    upbd_b  lwbd_b  upbd_win  lwbd_win    p_norm    p_quan 
+            -6.839    -7.249     1.701    -3.916   -10.582    -4.403   -11.008    -4.133   -10.244    -3.059  -12.574    -4.474   -11.357     0.000     0.000 
+       
+         $direct.effect
+             est      mean        sd      upbd      lwbd    upbd_q    lwbd_q upbd_bcbi lwbd_bcbi    upbd_b   lwbd_b  upbd_win  lwbd_win    p_norm    p_quan 
+          -6.625    -7.031     1.745    -3.611   -10.450    -4.165   -11.018    -3.700   -10.201    -2.797   -12.228    -4.202   -11.393     0.000     0.000 
+       
+         $indirect.effect
+                   y1.all y1.L_DG.CA4_resid1 y1.R_DG.CA4_resid1 y1.R_Sub_resid1 y1.R_SRLM_resid1  y1.j1
+         est       -0.207             -0.586              0.533           0.291           -0.444 -0.207
+         mean      -0.219             -0.591              0.465           0.260           -0.353 -0.219
+         sd         0.613              0.559              0.745           0.403            0.536  0.613
+         upbd       0.982              0.503              1.926           1.049            0.698  0.982
+         lwbd      -1.420             -1.686             -0.995          -0.530           -1.403 -1.420
+         upbd_q     0.872              0.172              2.075           1.258            0.500  0.872
+         lwbd_q    -1.498             -2.008             -0.804          -0.367           -1.645 -1.498
+         upbd_bcbi  0.809              0.054              3.321           1.602            0.156  0.809
+         lwbd_bcbi -1.770             -2.501             -0.283          -0.118           -2.333 -1.770
+         upbd_b     1.445              0.383              2.226           1.405            0.888  1.445
+         lwbd_b    -2.165             -2.381             -1.720          -0.946           -1.780 -2.165
+         upbd_win   0.845              0.120              2.288           1.332            0.445  0.845
+         lwbd_win  -1.990             -2.747             -0.408          -0.147           -2.137 -1.990
+         p_norm     0.721              0.290              0.532           0.519            0.511  0.721
+         p_quan     0.752              0.180              0.500           0.460            0.496  0.752
 
-  $direct.effect
-      est      mean        sd      upbd      lwbd    upbd_q    lwbd_q upbd_bcbi lwbd_bcbi    upbd_b   lwbd_b  upbd_win  lwbd_win    p_norm    p_quan 
-   -6.625    -7.031     1.745    -3.611   -10.450    -4.165   -11.018    -3.700   -10.201    -2.797   -12.228    -4.202   -11.393     0.000     0.000 
-
-  $indirect.effect
-            y1.all y1.L_DG.CA4_resid1 y1.R_DG.CA4_resid1 y1.R_Sub_resid1 y1.R_SRLM_resid1  y1.j1
-  est       -0.207             -0.586              0.533           0.291           -0.444 -0.207
-  mean      -0.219             -0.591              0.465           0.260           -0.353 -0.219
-  sd         0.613              0.559              0.745           0.403            0.536  0.613
-  upbd       0.982              0.503              1.926           1.049            0.698  0.982
-  lwbd      -1.420             -1.686             -0.995          -0.530           -1.403 -1.420
-  upbd_q     0.872              0.172              2.075           1.258            0.500  0.872
-  lwbd_q    -1.498             -2.008             -0.804          -0.367           -1.645 -1.498
-  upbd_bcbi  0.809              0.054              3.321           1.602            0.156  0.809
-  lwbd_bcbi -1.770             -2.501             -0.283          -0.118           -2.333 -1.770
-  upbd_b     1.445              0.383              2.226           1.405            0.888  1.445
-  lwbd_b    -2.165             -2.381             -1.720          -0.946           -1.780 -2.165
-  upbd_win   0.845              0.120              2.288           1.332            0.445  0.845
-  lwbd_win  -1.990             -2.747             -0.408          -0.147           -2.137 -1.990
-  p_norm     0.721              0.290              0.532           0.519            0.511  0.721
-  p_quan     0.752              0.180              0.500           0.460            0.496  0.752
-#The output is more complex, but the idea is exactly the same: ADE is the direct.effect and ACME is the indirect.effect 
-#Each mediator has a column and y1.all is the sum of the effect of all mediators together. j1 is the sum of the mediators you've included in the jointm list.
-#The "est" is equivalent to the estimate in the single mediation. I recommend to use the p_norm instead of the p_quan
-#for more details and ideas for personalization, see this guide: https://openresearchsoftware.metajnl.com/articles/10.5334/jors.160
+The output is more complex, but the idea is exactly the same: ADE is the direct.effect and ACME is the indirect.effect 
+Each mediator has a column and y1.all is the sum of the effect of all mediators together. j1 is the sum of the mediators you've included in the jointm list.
+The "est" is equivalent to the estimate in the single mediation. I recommend to use the p_norm instead of the p_quan
+for more details and ideas for personalization, see [this guide](https://openresearchsoftware.metajnl.com/articles/10.5334/jors.160)
