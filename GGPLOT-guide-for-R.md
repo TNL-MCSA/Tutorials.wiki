@@ -249,7 +249,7 @@ Here, numbers 1 to 4 in the layout matrix are associated with the rank of the pl
 	)
 	ggsave('/path/to/the/figure/folder/Fig2.tiff',  plot = p0, scale = 2,  width = 1800,  height = 2100,  units = c("px"),  dpi = 300)
 	#This ggsave is particularly useful when you need a high DPI (for publication for example)
-<img width="900" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/81166aad-314f-419a-896a-0fcc841e0e4f">
+<img width="825" alt="Grid" src="https://github.com/TNL-MCSA/Tutorials/assets/171817706/4913b33a-56dd-45a8-b3fa-167d72c8a99a">
 
 
 ### Special type of grid for heatmaps
