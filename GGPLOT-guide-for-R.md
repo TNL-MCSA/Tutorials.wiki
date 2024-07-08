@@ -11,15 +11,15 @@
 
 ## 1 packages used here
 
-`library(ggplot2)`
-`library(gplots)`
-`library(grid) #to arrange several graphs into one grid`
-`library(ggsignif) #for group comparison bars within plots`
-`library(pROC) #for ROC`
-`library(pheatmap) #for heatmaps`
-`library(ComplexHeatmap) #other heatmap package`
-`library(paletteer) #fun optional color palettes`
-`library(RColorBrewer) #optional color package`
+`library(ggplot2)`  
+`library(gplots)`  
+`library(grid) #to arrange several graphs into one grid`  
+`library(ggsignif) #for group comparison bars within plots`  
+`library(pROC) #for ROC`  
+`library(pheatmap) #for heatmaps`  
+`library(ComplexHeatmap) #other heatmap package`  
+`library(paletteer) #fun optional color palettes`  
+`library(RColorBrewer) #optional color package`  
 
 
 ## 2 Data preparation 
@@ -28,15 +28,15 @@ There are 2 steps to this: 1) residualize for covariates and 2) Add mean of the 
 
 **Step 1 of covariate correction example**
 
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))`
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))`
-`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))`
+`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack~ Age, data=data_tPa))`  
+`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ sex, data=data_tPa))`  
+`data_tPa$AB_Jack_resid2 <- residuals(lm(AB_Jack_resid2~ ApoE4, data=data_tPa))`  
 
 If there are missing data, you may add ", na.action=na.exclude" at the end of each line. However, missing data has to be removed before running step 2
 
 **Step 2 of covariate correction example**
 
-`M <- mean(data_tPa$AB_Jack)`
+`M <- mean(data_tPa$AB_Jack)`  
 `data_tPa$AB_Jack_resid2 <- data_tPa$AB_Jack_resid2+M`
 
 ## 3 Basic script example: A scatterplot
