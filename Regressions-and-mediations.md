@@ -200,7 +200,7 @@ Then, you can plug this new dataframe in an MMA function
 
        summary(med_results, bymed = FALSE)
 
-#The output looks like this:
+The output looks like this:
 
          MMA Analysis: Estimated Mediation Effects Using GLM
          For Predictor/Moderator at pred 
