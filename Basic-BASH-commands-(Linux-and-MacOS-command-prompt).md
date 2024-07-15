@@ -11,5 +11,5 @@ This will bring me from the home directory to my FEOBV analyses directory.
 Now, if I use `ls`, it will display everything in my analyses directory.  
 It's also possible to display the content of another file with `ls path/to/your/folder/`  
 To go back, use `..`, for example:  
-`cd ../../MK6240/analyses/`
+`cd ../../MK6240/analyses/`  
 This will bring me 2 directories out from the current directory - the Desktop - then into a different analyses folder.
