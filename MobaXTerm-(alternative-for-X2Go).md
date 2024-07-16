@@ -14,8 +14,9 @@ What it is:
 * Download the Home Edition from the MobaXTerm website: https://mobaxterm.mobatek.net/download.html
 * Install it in the default location in Programs with the default settings
 
-## Setting up connection
+## Connecting to a host
 
+**Step 1: setting up a new host connection **
 If you are on the McGill WPA wifi, you do not need a VPN. If you are not on that wifi, you will need to use the [Cisco Secure Client VPN] (https://www.cisco.com/site/us/en/products/security/secure-client/index.html) to connect to securevpn.mcgill.ca  
 After opening MobaXTerm, open the “Sessions” menu on the top left. Click “New Session”  
 * Select “SSH” to determine your session type  
@@ -26,3 +27,4 @@ After opening MobaXTerm, open the “Sessions” menu on the top left. Click “
 * Press OK to save this configuration. You will now have a new shortcut for this connection on the left side whenever you open MobaXTerm  
 
 ![Connecting](https://github.com/user-attachments/assets/7141598c-ca9a-4bf6-913d-28ccb767cdf5)
+
