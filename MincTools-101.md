@@ -126,6 +126,14 @@ I would need to blur images from site 1 at 7.63 mm fwhm, and from site 2 at 6.93
 
 ### 3.1 Image statistics
 
+To calculate values within a region of interest, we use `mincstats`  
+
+     mincstats –mask maskfile.mnc –mask_binvalue #ofthemask(or1) PETfile_ST.mnc –mean 
+
 ### 3.2 Calculating images
 
+
+
 ### 3.3 Calculating masks based on thresholds 
+
+
