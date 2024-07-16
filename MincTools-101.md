@@ -10,8 +10,10 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 2. Image processing
 2.1 Resampling an image
 2.2 Image registration
-3. Extracting image statistics
-4. Editing images
+3. Statistics and calculations + how to use them to create masks
+3.1 Image statistics
+3.2 Calculating images
+3.3 Calculating masks based on thresholds 
 
 ## 1. File formats
 
@@ -107,5 +109,10 @@ A _blur.mnc is sometimes automatically added to the output name when using for l
 
 The fwhm value might change from one center to another, depending on the PET-scan's resolution. You might want to calculate the gaussian kernel size needed to obtain the same resolution for images of the two centers.
 
-## 3. Extracting image statistics
+## 3. Statistics and calculations + how to use them to create masks
 
+### 3.1 Image statistics
+
+### 3.2 Calculating images
+
+### 3.3 Calculating masks based on thresholds 
