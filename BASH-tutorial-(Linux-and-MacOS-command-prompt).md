@@ -88,6 +88,12 @@ To limit mistakes, you can use echo first to make sure that you've got it right.
 
 The folder hippocampus no longer exists  
 
+Other uses for echo:
+
+     echo content > patient_parameters.txt #a txt file containing the patient's weight and injected dose
+     > 89.5
+     > 6.5
+
 ## 2. For loops
 
 ### 2.1 Rationale
