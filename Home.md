@@ -13,9 +13,9 @@ Using Bash
 Remote access to TNL computers
 1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go))
 
-Planned pages:
-X2Go  
-RMINC  
-VoxelStats  
-Neuropsych test description  
-Image visualization and mask creation  
+Planned pages:  
+* X2Go  
+* RMINC  
+* VoxelStats  
+* Neuropsych test description  
+* Image visualization and mask creation  
