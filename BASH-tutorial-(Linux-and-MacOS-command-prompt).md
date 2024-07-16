@@ -13,17 +13,17 @@
 
 ### 1.1 BASH cheatsheet
 
-cd     Current Directory - to move around  
-pwd    Prints what the current directory is  
-ls     Lists files and directories  
-tree   Show directory and file tree  
-mkdir  Creates a directory  
-cp     Copies a file or a directory  
-mv     Moves a file (like cut and paste)  
-rm     Deletes a file  
-rmdir  Deletes a directory  
-echo   Displays what comes after  
-tar    For un-compression. (Use option -xzf for files ending in .tar.gz)
+`cd     `Current Directory - to move around  
+`pwd    `Prints what the current directory is  
+`ls     `Lists files and directories  
+`tree   `Show directory and file tree  
+`mkdir  `Creates a directory  
+`cp     `Copies a file or a directory  
+`mv     `Moves a file (like cut and paste)  
+`rm     `Deletes a file  
+`rmdir  `Deletes a directory  
+`echo   `Displays what comes after  
+`tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
 
 Action keys  
 "Tab" key     Autocomplete (for files/directories)
