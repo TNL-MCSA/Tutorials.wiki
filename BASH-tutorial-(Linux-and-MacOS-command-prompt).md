@@ -1,6 +1,7 @@
 ## Table of content
 
 1. Basic BASH commands
+1.1 BASH cheatsheet
 1.1 Navigating through files
 1.2 Manipulating files
 2. For loops
@@ -8,29 +9,84 @@
 2.2 Basic loop structure + examples
 2.3 For loops with 2 variables
 
-# 1. Basic BASH commands
+## 1. Basic BASH commands
 
-### 1.1 Navigating through files
+### 1.1 BASH cheatsheet
 
-In the command prompt, you are by default working from the home directory on your drive.  
-First, you may list files in the current directory using `ls`  
-This will display everything, so the list may be long. If it's too long, you can always press `CTRL + C` to interrupt the current command.  
+cd     Current Directory - to move around  
+pwd    Prints what the current directory is  
+ls     Lists files and directories  
+tree   Show directory and file tree  
+mkdir  Creates a directory  
+cp     Copies a file or a directory  
+mv     Moves a file (like cut and paste)  
+rm     Deletes a file  
+rmdir  Deletes a directory  
+echo   Displays what comes after  
+tar    For un-compression. (Use option -xzf for files ending in .tar.gz)
 
-To move throughout the directories, use `cd`. For example:  
+Action keys  
+"Tab" key     Autocomplete (for files/directories)
+Tab (twice)   Displays options for autocomplete 
+CTRL + C      Interrupts current command (you can only copy + paste using the right mouse click)
+middle click  Copies whatever is selected in the command prompt (faster than copy + paste)
+
+### 1.2 Navigating through files
+
+In the command prompt, you are by default working from the home directory on your drive. Every command you use will be from the point of view of this directory.  
+First, to change your point of view, you can move through the directories with `cd`. For example:  
 `cd /home/minc/Desktop/FEOBV/analyses/`  
-This will bring me from the home directory to my FEOBV analyses directory.
-
-Now, if I use `ls`, it will display everything in my analyses directory.  
-It's also possible to display the content of another file with `ls path/to/your/folder/`  
+This will bring me from the home directory to my FEOBV analyses directory.  
+**You can always press TAB twice to autocomplete or display your options while typing the path**  
+**Files with spaces in their name will not work here, make sure you remove all spaces!**
+`cd` alone will bring you back to the home directory
 To go back, use `..`, for example:  
 `cd ../../MK6240/analyses/`  
 This will bring me 2 directories out from the current directory - the Desktop - then into a different analyses folder.  
+If you ever wonder where you currently are, you can use `pwd` to display the path to the current directory
 
-## 1.2 Moving files around
+Next, you may list files in the current directory using `ls`  
+This will display everything, so the list may be long. If it's too long, you can always press `CTRL + C` to interrupt the current command.  
+It's also possible to display the content of another file with `ls path/to/your/folder/`  
+The content will by default be organized by name, but you can organize them by modification time by adding "-t" right after "ls". 
+To see the file structure, you can use `tree` instead
 
-# 2. For loops
+### 1.3 Moving files around
 
-## 2.1 Rationale
+You can create new directories using `mkdir`. For example:  
+
+     pwd 
+     >/home/minc/Desktop/MK6240/analyses  
+     mkdir hippocampus
+     ls
+     >hippocampus
+
+You can copy this directory around using `cp` and including the option -r for directories. Then populate it with an image.Instead of copying a file, you can also move it using `mv`.  This is also useful to rename your file  
+
+     cp -r hippocampus ../../FEOBV/analyses/
+     cd ../../FEOBV/analyses/
+     cp ../../FEOBV001_SUVR.mnc hippocampus/FEOBV001_SUVR.mnc
+     mv hippocampus/FEOBV001_SUVR.mnc hippocampus/NEW_NAME001_SUVR.mnc
+
+Instead of copying a file, you can also move it using `mv`  
+This is also useful to rename your file  
+
+     
+
+To delete stuff, use `rm` for files or `rmdir` for directories.  
+**Be careful with this action, as it is permanent**  
+To limit mistakes, you can use echo first to make sure that you've got it right.  
+
+     echo rm hippocampus/NEW_NAME001_SUVR.mnc
+     >rm hippocampus/NEW_NAME001_SUVR.mnc
+     rm hippocampus/NEW_NAME001_SUVR.mnc
+     rmdir hippocampus
+
+The folder hippocampus no longer exists  
+
+## 2. For loops
+
+### 2.1 Rationale
 
 For loops allow you to perform operations on all objects that correspond to your criteria. This is a very efficient way of, for example, processing neuroimaging data.
 For loops require you to first define the objects you're interested in (eg. all MK6240 images).  
@@ -41,7 +97,7 @@ Your folder could therefore look like this:
 
 	PersonalFolder/MK/SUVR/
 
-## 2.2 Basic for loop structure + examples
+### 2.2 Basic for loop structure + examples
 
 	for [VarName] in [criteria for the specific files you want] ; 
 	do [The command you want to be executed on all selected files] ; 
@@ -90,7 +146,7 @@ The function looks good, we can now run it:
 	do mv $i "${i:0:7}"O"${i:7:100}" ; #Adding an "O" at the end of the ID to bring it to 8 characters long
 	done
 
-## 2.3 For loop with 2 variables
+### 2.3 For loop with 2 variables
 
 You can add variables in your for loop that is generated based on the text output of a command within the loop using something like 
 
