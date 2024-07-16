@@ -13,6 +13,7 @@
 
 ### 1.1 BASH cheatsheet
 
+**Commands**  
 `cd     `Current Directory - to move around  
 `pwd    `Prints what the current directory is  
 `ls     `Lists files and directories  
@@ -25,7 +26,7 @@
 `echo   `Displays what comes after  
 `tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
 
-Action keys  
+**Action keys**  
 "Tab" key     Autocomplete (for files/directories)  
 Tab (twice)   Displays options for autocomplete  
 CTRL + C      Interrupts current command (you can only copy + paste using the right mouse click)  
