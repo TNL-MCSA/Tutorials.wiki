@@ -28,7 +28,7 @@ By Etienne Aumont
 `echo   `Displays what comes after  
 `tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
 
-**Action keys**  
+**Action keys & tips**  
 * "Tab" key: Autocomplete (for files/directories)  
 * Tab (twice): Displays options for autocomplete  
 * CTRL + C: Interrupts current command (you can only copy + paste using the right mouse click)  
