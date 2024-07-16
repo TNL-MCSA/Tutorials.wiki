@@ -19,9 +19,9 @@ If you are on the McGill WPA wifi, you do not need a VPN. If you are not on that
 After opening MobaXTerm, open the “Sessions” menu on the top left. Click “New Session”  
 * Select “SSH” to determine your session type  
 * Under “Basic SSH Settings”, you will need to fill out the “Remote Host” and “Specify username” fields.  
- * The Remote Host is the IP address of the computer you would like to connect to in order to access the server.  
- * An IP address list will be available in a private GitHub TNL repository  
- * If connecting to a TNL computer, use your own TNL username  
+  * The Remote Host is the IP address of the computer you would like to connect to in order to access the server.  
+  * An IP address list will be available in a private GitHub TNL repository  
+  * If connecting to a TNL computer, use your own TNL username  
 * Press OK to save this configuration. You will now have a new shortcut for this connection on the left side whenever you open MobaXTerm  
 
 ![Connecting](https://github.com/user-attachments/assets/7141598c-ca9a-4bf6-913d-28ccb767cdf5)
