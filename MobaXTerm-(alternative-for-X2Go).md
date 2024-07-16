@@ -15,8 +15,7 @@ What it is:
 
 ## Setting up connection
 
-If you are on the McGill WPA wifi, you do not need a VPN. If you are not on that wifi, you will need to use the [Cisco Secure Client VPN]  
-(https://www.cisco.com/site/us/en/products/security/secure-client/index.html) to connect to securevpn.mcgill.ca  
+If you are on the McGill WPA wifi, you do not need a VPN. If you are not on that wifi, you will need to use the [Cisco Secure Client VPN] (https://www.cisco.com/site/us/en/products/security/secure-client/index.html) to connect to securevpn.mcgill.ca  
 After opening MobaXTerm, open the “Sessions” menu on the top left. Click “New Session”  
 * Select “SSH” to determine your session type  
 * Under “Basic SSH Settings”, you will need to fill out the “Remote Host” and “Specify username” fields.  
