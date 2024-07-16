@@ -50,6 +50,7 @@ This tool is useful to perform basic image registration such as:
 * lsq9 has different scaling factors for each axies. We call this an affine linear transformation.  
 * lsq12 adds shearing parameters for a more complex linear transformation. The added dimensions make the process more computer intensive and add some margin for errors.  
 * Nonlinear transformations are best performed on a dedicated computer, as it takes several hours to calculate as opposed to 1 to 10 mins for lsq6 to lsq 12.  
+
 The .xfm file is a transformation matrix: you can use it to transform, in this case, any other image from the subject's PET space to the MRI space.
 
 
