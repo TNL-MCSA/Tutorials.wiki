@@ -1,3 +1,5 @@
+By Etienne Aumont
+
 ## Table of contents 
 1. Packages used
 2. Data preparation
