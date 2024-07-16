@@ -16,7 +16,7 @@ What it is:
 
 ## Connecting to a host
 
-**Step 1: setting up a new host connection **
+**Step 1: setting up a new host connection **  
 If you are on the McGill WPA wifi, you do not need a VPN. If you are not on that wifi, you will need to use the [Cisco Secure Client VPN] (https://www.cisco.com/site/us/en/products/security/secure-client/index.html) to connect to securevpn.mcgill.ca  
 After opening MobaXTerm, open the “Sessions” menu on the top left. Click “New Session”  
 * Select “SSH” to determine your session type  
@@ -27,4 +27,16 @@ After opening MobaXTerm, open the “Sessions” menu on the top left. Click “
 * Press OK to save this configuration. You will now have a new shortcut for this connection on the left side whenever you open MobaXTerm  
 
 ![Connecting](https://github.com/user-attachments/assets/7141598c-ca9a-4bf6-913d-28ccb767cdf5)
+
+**Step 2: connecting to the host**  
+
+Click on your new shortcut to open a new tab in MobaXTerm, where you will be prompted to enter your password. Enter it and voila! You are connected!  
+Once you have connected, find the check-box in the lower left of your screen labeled “Follow terminal folder”. Click that. It will allow the file GUI to match the contents of your location on the terminal.   
+![Setting up](https://github.com/user-attachments/assets/bd408758-e35f-4503-9a79-04519f9e694c)
+
+Now, when you navigate to a location on a server, you’ll be able to see the directories and files constantly in the left-side GUI.  
+There are download and upload buttons in the file viewer GUI to exchange data from your local machine and the server with ease. There is even drag-and-drop functionality. To open files without downloading them locally, you can double-click files to open and edit them, and then save them to the server.  
+
+![Navigating](https://github.com/user-attachments/assets/bdc2db64-6721-4758-8630-8cb7f4edea36)
+
 
