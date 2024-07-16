@@ -1,13 +1,13 @@
 ## Table of content
 
-1. Basic BASH commands
-1.1 BASH cheatsheet
-1.1 Navigating through files
-1.2 Manipulating files
-2. For loops
-2.1 Rationale
-2.2 Basic loop structure + examples
-2.3 For loops with 2 variables
+1. Basic BASH commands  
+1.1 BASH cheatsheet  
+1.1 Navigating through files  
+1.2 Manipulating files  
+2. For loops  
+2.1 Rationale  
+2.2 Basic loop structure + examples  
+2.3 For loops with 2 variables  
 
 ## 1. Basic BASH commands
 
