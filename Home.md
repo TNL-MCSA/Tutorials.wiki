@@ -7,4 +7,4 @@ R skills
 2. [Regressions and mediations](https://github.com/TNL-MCSA/Tutorials/wiki/Regressions-and-mediations)
 
 Using Bash
-1. [FOR loops in BASH](https://github.com/TNL-MCSA/Tutorials/wiki/FOR-loops-in-BASH)
+1. [BASH tutorial (Linux and MacOS command prompt)](https://github.com/TNL-MCSA/Tutorials/wiki/BASH-tutorial-(Linux-and-MacOS-command-prompt))
