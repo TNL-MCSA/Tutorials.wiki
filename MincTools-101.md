@@ -6,14 +6,14 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 
 ## Table of content
 
-1. File format
-2. Image processing
-2.1 Resampling an image
-2.2 Image registration
-3. Statistics and calculations + how to use them to create masks
-3.1 Image statistics
-3.2 Calculating images
-3.3 Calculating masks based on thresholds 
+1. File format  
+2. Image processing  
+2.1 Resampling an image  
+2.2 Image registration  
+3. Statistics and calculations + how to use them to create masks  
+3.1 Image statistics  
+3.2 Calculating images  
+3.3 Calculating masks based on thresholds   
 
 ## 1. File formats
 
