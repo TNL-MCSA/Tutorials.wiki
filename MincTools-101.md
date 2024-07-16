@@ -12,8 +12,6 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 2.2 Image registration
 3. Extracting image statistics
 4. Editing images
-5. Viewing images
-6. Drawing masks
 
 ## 1. File formats
 
@@ -94,4 +92,20 @@ You can also invert the transformation to bring a standard space mask into the n
 
      mincresample mask_in_standard_space.mnc –like T1_MRI.mnc –nearest -invert_transformation –transform merged_transformation.xfm  mask_in_native_space.mnc
 
+### 2.3 Blurring images
+
+While blurring is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6mm, sometimes as high as 10mm.  
+
+![FWHM svg](https://github.com/user-attachments/assets/f8596bac-498e-40f3-a67b-1ccc4c69a455)  
+
+To apply this, we use `mincblur` like this:
+
+     mincblur –fwhm 8 input.mnc ouput.mnc
+
+-fwhm 8 means that the gaussian filter has a size of 8mm fwhm
+A _blur.mnc is sometimes automatically added to the output name when using for loops, which can be annoying.
+
+The fwhm value might change from one center to another, depending on the PET-scan's resolution. You might want to calculate the gaussian kernel size needed to obtain the same resolution for images of the two centers.
+
 ## 3. Extracting image statistics
+
