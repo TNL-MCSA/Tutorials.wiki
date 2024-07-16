@@ -26,10 +26,10 @@
 `tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
 
 Action keys  
-"Tab" key     Autocomplete (for files/directories)
-Tab (twice)   Displays options for autocomplete 
-CTRL + C      Interrupts current command (you can only copy + paste using the right mouse click)
-middle click  Copies whatever is selected in the command prompt (faster than copy + paste)
+"Tab" key     Autocomplete (for files/directories)  
+Tab (twice)   Displays options for autocomplete  
+CTRL + C      Interrupts current command (you can only copy + paste using the right mouse click)  
+middle click  Copies whatever is selected in the command prompt (faster than copy + paste)  
 
 ### 1.2 Navigating through files
 
