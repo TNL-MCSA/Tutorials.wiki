@@ -1,3 +1,5 @@
+By Etienne Aumont
+
 ## Table of contents
 1. Packages
 2. Regression model
