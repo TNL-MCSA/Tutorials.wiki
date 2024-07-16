@@ -1,3 +1,5 @@
+By Etienne Aumont
+
 ## Table of content
 
 1. Basic BASH commands  
