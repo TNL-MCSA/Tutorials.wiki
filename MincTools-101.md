@@ -96,7 +96,7 @@ You can also invert the transformation to bring a standard space mask into the n
 
 ### 2.3 Blurring images
 
-While blurring is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6mm, sometimes as high as 10mm.  
+While blurring is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6 mm, sometimes as high as 10 mm.  
 
 ![FWHM svg](https://github.com/user-attachments/assets/f8596bac-498e-40f3-a67b-1ccc4c69a455)  
 
@@ -104,10 +104,23 @@ To apply this, we use `mincblur` like this:
 
      mincblur –fwhm 8 input.mnc ouput.mnc
 
--fwhm 8 means that the gaussian filter has a size of 8mm fwhm
+-fwhm 8 means that the gaussian filter has a size of 8 mm fwhm
 A _blur.mnc is sometimes automatically added to the output name when using for loops, which can be annoying.
 
-The fwhm value might change from one center to another, depending on the PET-scan's resolution. You might want to calculate the gaussian kernel size needed to obtain the same resolution for images of the two centers.
+The fwhm value might change from one center to another, depending on the PET-scanner's resolution. You might want to calculate the gaussian kernel size needed to obtain the same resolution for images of the two centers. For this, you need an original resolution for each scanner and a target resolution.  
+  
+Example: I want a resolution of 8 mm fwhm for my PET images. Some are from site 1, which has a native resolution of 2.4 mm fwhm, and some are from site 2, which has a native resolution of 4 mm fwhm
+
+    Blur for site 1 images = sqrt(8² - 2.4²)  
+                           = sqrt(58.24)  
+                           = 7.63 mm  
+
+    Blur for site 1 images = sqrt(8² - 4²)  
+                           = sqrt(48)  
+                           = 6.93 mm  
+
+I would need to blur images from site 1 at 7.63 mm fwhm, and from site 2 at 6.93 mm fwhm, to obtain a resolution of 8 mm fwhm on all images.  
+
 
 ## 3. Statistics and calculations + how to use them to create masks
 
