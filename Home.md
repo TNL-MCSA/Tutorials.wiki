@@ -8,3 +8,4 @@ R skills
 
 Using Bash
 1. [BASH tutorial (Linux and MacOS command prompt)](https://github.com/TNL-MCSA/Tutorials/wiki/BASH-tutorial-(Linux-and-MacOS-command-prompt))
+2. [MincTools 101](https://github.com/TNL-MCSA/Tutorials/wiki/MincTools-101)
