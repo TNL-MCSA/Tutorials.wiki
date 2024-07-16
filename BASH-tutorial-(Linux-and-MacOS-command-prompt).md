@@ -33,7 +33,7 @@ By Etienne Aumont
 Tab (twice): Displays options for autocomplete  
 CTRL + C: Interrupts current command (you can only copy + paste using the right mouse click)  
 Middle mouse click: Copies whatever is selected in the command prompt (faster than copy + paste)  
--help: Type `-help` after any command to display the options
+-help: Type `-help` after any command to display the command's options
 
 ### 1.2 Navigating through files
 
