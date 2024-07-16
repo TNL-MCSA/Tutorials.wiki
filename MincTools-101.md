@@ -8,6 +8,8 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 
 1. File format
 2. Image processing
+2.1 Resampling an image
+2.2 Image registration
 3. Extracting image statistics
 4. Editing images
 5. Viewing images
@@ -30,31 +32,66 @@ If you don't have an output file, it will keep the same file name with the new e
 `mnc2nii file.nii new_file.mnc`: to create a copy of nii files into mnc.  
 `dcm2mnc new_file.mnc`: to transform dicom slices into an mnc image.  
 
-## Image processing 
+## 2. Image processing 
 
 **Convert a 4D image into 3D**  
 Raw PET images are typically 4D images, with one 3D image per time window (e.g. six 5-minutes frames). To average the frames:
 
      mincaverage 4D_image.mnc 3D_avg_image.mnc –avgdim time
 
-**Image registration**  
+### 2.1 Resampling an image
+
+Each raw image has its dimensions. To be able to match individual voxels from 2 images, we must resample them. Resampling consists of slicing new voxel limits to fit in the same dimensions as a target image.  
+
+![apxEx01](https://github.com/user-attachments/assets/91bd0be7-a167-45a3-ade0-e819e5b7acdb)  
+
+For this, we use the `mincresample` function. for example: 
+
+     mincresample PETfile.mnc –like T1_MRI.mnc resampled_PET.mnc
+
+The default option it uses is trilinear, which takes the average contribution of every original voxel. For example, if New_voxel1 overlaps 8 old voxels, its value will be the average of all 8 old voxels, weighted for the area they share. One of the 8 could only share a small corner (say 0,5%), while another one could overlap most (say 60%) of the new voxel. The trilinear method is suitable for images where decimals make sense.  
+
+To transform a mask file, which is made of integers (generally only 0 and 1), you don't want the values of the new voxels to be an average of the old ones that overlap them. For this, we need the nearest neighbor method, which sets the value of the new voxel at the value of the old voxel that overlaps it the most. For example:
+ 
+     mincresample mask.mnc –like T1_MRI.mnc –nearest mask_in_MRI_space.mnc
+
+The result will be a mask with voxels aligned to the MRI's dimensions.  
+**Resampling is not 100% accurate, and it loses some information. This is why we only do it once on any given image.**
+
+### 2.2 Image registration
 
 To register an image, Minc offers a basic tool with the function `minctracc` [see documentation here](http://bic-mni.github.io/man-pages/man/minctracc)  
 This tool is useful to perform basic image registration such as: 
 
-     minctracc –nmi –lsq6 PETfile.mnc T1_MRI.mnc ouput_autoreg.xfm transformed_PET.mnc
+     minctracc –nmi –lsq6 PETfile.mnc T1_MRI.mnc output_autoreg.xfm
 
 -nmi is for normalized mutual information, the optimization method to find the best fit between 2 images  
 -lsq6 is for a rigid-body registrations. It stands for 6 parameters: 3 translations and 3 rotations (x, y and z axes), useful when you want to align 2 images from one participant.  
 * lsq7 adds a scaling factor if one image is smaller than another.  
 * lsq9 has different scaling factors for each axies. We call this an affine linear transformation.  
 * lsq12 adds shearing parameters for a more complex linear transformation. The added dimensions make the process more computer intensive and add some margin for errors.  
-* Nonlinear transformations are best performed on a dedicated computer, as it takes several hours to calculate as opposed to 1 to 10 mins for lsq6 to lsq 12.  
+* Nonlinear transformations (like what ANTS does) are best performed on a dedicated computer, as it takes several hours to calculate as opposed to ~1 to 5 mins for lsq6 to lsq 12.  
 
-The .xfm file is a transformation matrix: you can use it to transform, in this case, any other image from the subject's PET space to the MRI space.
+You may have more than one transformation to do. For example, a linear and a non-linear transformation to transform the native space PET image into a standard space image. For this, you may concatenate (merge) several .xfm transformation files using `xfmconcat`. For example:
 
+     xfmconcat output_autoreg.xfm nonlinear_ANTS_transformation.xfm linear_ANTS_transformation.xfm merged_transformation.xfm
 
+Nonlinear transformations might have other files associated to them (e.g. a grid0 file). You might need to bring these files into the same directory as the final .xfm file for it to work.
 
+The .xfm file is a transformation matrix: you can use it to transform, in this case, any other image from the subject's PET space to the MRI space. The `mincresample` function allows us to do that simultaneously with the resampling so that it's only done once. For example: 
 
+     mincresample PETfile.mnc –like T1_MRI.mnc –transform merged_transformation.xfm standard_space_PET.mnc
 
+This will do 2 things to produce the transformed_PET image:
+* Apply the .xfm transformation on the PET file
+* Resample the PET file
 
+To transform a mask file with a nearest neighbor method:
+ 
+     mincresample mask_in_PET_native_space.mnc –like T1_MRI.mnc –nearest –transform merged_transformation.xfm  mask_in_standard_space.mnc
+
+You can also invert the transformation to bring a standard space mask into the native space  
+
+     mincresample mask_in_standard_space.mnc –like T1_MRI.mnc –nearest -invert_transformation –transform merged_transformation.xfm  mask_in_native_space.mnc
+
+## 3. Extracting image statistics
