@@ -1,5 +1,5 @@
 By Brandon J. Hall  
-Uploaded by Etienne Aumont
+Uploaded & edited by Etienne Aumont
 
 ## Rationale
 
