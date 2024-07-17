@@ -13,10 +13,10 @@ Using Bash
 
 Other
 1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go))
+2. [Neuropsych battery description](https://github.com/TNL-MCSA/Tutorials/wiki/Neuropsych-battery-description)
 
 Planned pages:  
 * X2Go    
 * VoxelStats  
-* Neuropsych test description  
 * Image visualization and mask creation  
 * Setting up a MincTools virtual machine
