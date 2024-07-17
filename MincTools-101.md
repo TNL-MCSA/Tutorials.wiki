@@ -13,7 +13,7 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 3. Statistics and calculations + how to use them to create masks  
 3.1 Image statistics  
 3.2 Calculating images  
-3.3 Cluster size selection   
+3.3 Cluster size thresholding   
 
 ## 1. File formats
 
@@ -24,8 +24,6 @@ Before we do anything, if you're working on one of TNL's computers, you will pro
 MincTools is a bioimaging processing software that works with 3D and 4D images in a Minc (.mnc) format. It's designed to be convenient and easy to edit. However, there are many other image formats out there.    
 * The Nifti (.nii) format is the most widely used in research and it has similar properties to the Minc format. 
 * The Dicom (.dcm) format is the international standard in radiology, it is mostly used for viewing. A 3D .dcm image is often made out of many files, each representing one slice.  
-
-To obtain the information
 
 The minc format includes information in a header. You can read the header by using this: 
 
@@ -108,7 +106,7 @@ You can also invert the transformation to bring a standard space mask into the n
 
 While blurring (otherwise known as spatial smoothing) is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6 mm, sometimes as high as 10 mm.  
 
-![FWHM svg](https://github.com/user-attachments/assets/f8596bac-498e-40f3-a67b-1ccc4c69a455)  
+<img width="600" alt="FWHM svg" src="https://github.com/user-attachments/assets/f8596bac-498e-40f3-a67b-1ccc4c69a455">  
 
 To apply this, we use `mincblur` like this:
 
@@ -189,6 +187,19 @@ mincmath is limited to simple mathematical operations. You can perform specific 
 This will create an average file of all of your images  
 -sdfile requests to also generate a standard deviation map  
 
-### 3.3 Cluster size selection
+### 3.3 Cluster size thresholding
 
+We can use all of these functions to select only regions that fit certain criteria as well as being in a sufficiently large cluster. This is particularly useful with statistical t-maps obtained from RMINC or VoxelStats. Here is how it goes:  
 
+     mincmath -ge -const 1.92 t-map.mnc thresholded_t-map.mnc 
+          #first, we threshold the image
+     mincmorph -group -3D06 thresholded_t-map.mnc clusters.mnc 
+          #This orders the clusters by size
+     mincstats -histogram hist.txt -integer_histogram clusters.mnc 
+          #This stores the voxel count of each cluster in a text file. Open it and find the smallest cluster you want to keep
+     mincmath -le -const [smallest cluster number] clusters.mnc mask.mnc 
+          #Creating a mask that excludes the clusters that are too small
+     mincmath -mult thresholded_t-map.mnc mask.mnc final_mask.mnc
+          #To exclude the small clusters from the t-map, we multiply it with the previous mask
+
+The result is a mask that only includes voxels that are both significant and part of a cluster that is large enough.
