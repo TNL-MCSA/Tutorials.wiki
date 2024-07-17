@@ -9,13 +9,13 @@ R skills
 Using Bash
 1. [BASH tutorial (Linux and MacOS command prompt)](https://github.com/TNL-MCSA/Tutorials/wiki/BASH-tutorial-(Linux-and-MacOS-command-prompt))
 2. [MincTools 101](https://github.com/TNL-MCSA/Tutorials/wiki/MincTools-101)
+3. [RMINC](https://github.com/TNL-MCSA/Tutorials/wiki/RMINC)
 
 Remote access to TNL computers
 1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go))
 
 Planned pages:  
-* X2Go  
-* RMINC  
+* X2Go    
 * VoxelStats  
 * Neuropsych test description  
 * Image visualization and mask creation  
