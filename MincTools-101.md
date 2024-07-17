@@ -13,7 +13,7 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 3. Statistics and calculations + how to use them to create masks  
 3.1 Image statistics  
 3.2 Calculating images  
-3.3 Calculating masks based on thresholds   
+3.3 Cluster size selection   
 
 ## 1. File formats
 
@@ -24,6 +24,16 @@ Before we do anything, if you're working on one of TNL's computers, you will pro
 MincTools is a bioimaging processing software that works with 3D and 4D images in a Minc (.mnc) format. It's designed to be convenient and easy to edit. However, there are many other image formats out there.    
 * The Nifti (.nii) format is the most widely used in research and it has similar properties to the Minc format. 
 * The Dicom (.dcm) format is the international standard in radiology, it is mostly used for viewing. A 3D .dcm image is often made out of many files, each representing one slice.  
+
+To obtain the information
+
+The minc format includes information in a header. You can read the header by using this: 
+
+     mincheader PETfile.mnc
+     #This command gives a much simpler output:
+     mincinfo PETfile.mnc
+
+Most importantly, you will obtain the dimensions in x, y and z and the voxel size. The header also contains information such as the scanner parameters.
 
 **Converting files between formats**  
 
@@ -96,7 +106,7 @@ You can also invert the transformation to bring a standard space mask into the n
 
 ### 2.3 Blurring images
 
-While blurring is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6 mm, sometimes as high as 10 mm.  
+While blurring (otherwise known as spatial smoothing) is not necessary to perform region-of-interest analyses, PET images should be blurred before performing voxel-wise analyses. The blurring is done using a gaussian filter that calculates a new value to each voxel based on the values of the voxels around it. The gaussian filter is basically a normal distribution to determine how much smaller a voxel's contribution will be depending on how far from the target voxel it is. You can consider voxels that are further away by using a larger gaussian filter. The size of the filter is defined by its full-width at half maximum (fwhm). For PET, we typically use something that is at least 6 mm, sometimes as high as 10 mm.  
 
 ![FWHM svg](https://github.com/user-attachments/assets/f8596bac-498e-40f3-a67b-1ccc4c69a455)  
 
@@ -126,14 +136,59 @@ I would need to blur images from site 1 at 7.63 mm fwhm, and from site 2 at 6.93
 
 ### 3.1 Image statistics
 
-To calculate values within a region of interest, we use `mincstats`  
+To calculate mean values within a region of interest, we use `mincstats`  
 
-     mincstats –mask maskfile.mnc –mask_binvalue #ofthemask(or1) PETfile_ST.mnc –mean 
+     mincstats –mask mask.mnc –mask_binvalue 1 PETfile.mnc –mean 
+
+-mask_binvalue is the value of the voxels in your mask. It's generally "1", but if your mask has more than one label, for example, Braak stages, you will need to specify the mask number instead.  
+You can request several other things apart from the mean, just enter -help to see your options.  
+Something else that can be useful is obtaining the voxel count of a mask. 
+
+      mincstats –mask mask.mnc –mask_binvalue 1 -count
+
+
+It's also possible to obtain statistics about voxels that correspond to a criteria. For example:
+
+     mincstats PETfile.mnc -floor 1.5
+
+This will give summary statistics regarding all the voxels that surpass a value of 1.5.
+You can also use -ceiling of -range instead.  
+This can also be done within a masked region.
+
+     mincstats PETfile.mnc -floor 1.5 -mask braak_mask.mnc -mask_binvalue 3
+
+This will give me statistics pertaining voxels with a value of > 1.5 within the Braak III region.   
+When you want to know how similar two images are, you can run `minccmp` to obtain measures of similarity between the two. 
+
+     minccmp image1.mnc image2.mnc
 
 ### 3.2 Calculating images
 
+We can also modify images by using simple mathematical formulas using the `mincmath` function. It allows to add, subtract, divide or multiply an image with another image or with a fixed value. For example, if I want to remove all of the voxels outside of the brain, I'd multiply a whole brain mask with an image. The whole brain mask is made of 1s inside the brain, and 0s outside of it, so a multiplication simply nullifies everything outside.  
 
+     mincmath -mult PETfile.mnc mask.mnc masked_PET.mnc
 
-### 3.3 Calculating masks based on thresholds 
+You can use this function to perform many simple operations as well as making boolean tests (i.e. does X voxel fits y criteria?). For example:
+
+     mincmath -gt -const 1.5 PETfile.mnc PETmask.mnc
+
+-gt stands for greater than. You also have -eq (equal to), -ge (greater or equal to) as well as -lt and -le (lower than and lower or equal to)  
+The -const option is used when you want to input a number rather than an image file. Here, I wanted to set the threshold at a fixed value of 1.5.
+The resulting image will be a mask where all voxels that have a value of 1 have a value > 1.5 in the PET image.  
+This also works with images:
+
+     mincmath -gt image1.mnc image2.mnc 2_gt_than_1.mnc
+
+The resulting mask will correspond to voxels where image2 > image1
+
+**Averaging images **  
+mincmath is limited to simple mathematical operations. You can perform specific operations that are more complex with `mincaverage`:
+
+     mincaverage image1.mnc image2.mnc image3.mnc image4.mnc average_image.mnc -sdfile SD_image.mnc
+
+This will create an average file of all of your images  
+-sdfile requests to also generate a standard deviation map  
+
+### 3.3 Cluster size selection
 
 
