@@ -12,7 +12,7 @@ So far, we have guides for:
 3. [RMINC](https://github.com/TNL-MCSA/Tutorials/wiki/RMINC)
 
 ### Software to work from your own computer
-1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go))
+1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go)) (to use the terminal on the lab's computers from your computer)
 2. [Installing & setting up a MincTools virtual machine on Windows](https://github.com/TNL-MCSA/Tutorials/wiki/Installing-&-setting-up-a-MincTools-virtual-machine-on-Windows)
 
 ### Other guides
