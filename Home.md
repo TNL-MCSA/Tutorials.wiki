@@ -22,4 +22,3 @@ Planned pages:
 * X2Go    
 * VoxelStats  
 * Image visualization and mask creation  
-* Setting up a MincTools virtual machine
