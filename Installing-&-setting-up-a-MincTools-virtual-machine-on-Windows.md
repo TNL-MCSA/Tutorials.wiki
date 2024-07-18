@@ -1,4 +1,5 @@
 By Etienne Aumont  
+Thanks to Lydia Trydel for the test run  
 
 MincTools works on Bash, which is used by MacOS and the Linux OS. For Windows users, we need to run another OS to use MincTools. This can get complex very quickly. Fortunately, fellow McGill researchers have published a pre-built virtual machine (VM) with MincTools and many other useful associated programs installed. There is a [short installation guide](https://github.com/CoBrALab/MINC-VM?tab=readme-ov-file), but I'll try and give more detailed information here.  
 
