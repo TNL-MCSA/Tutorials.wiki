@@ -45,7 +45,11 @@ Default visualization is not great. Let's improve things a little bit.
   * Otherwise, we can make them more transparent with C, say with 0.2.
 * This is a hippocampal subfields segmentation, so let's focus on the hippocampus by:
   * Enlarging the coronal view by moving the crossing point of the blue lines towards the lower left quadrant.
-  * Zooming in with the scroll and centering ourselves on the right hippocampus with Shift + left click just like with `register`
+  * Zooming in with the scroll and centering ourselves on the right hippocampus with Shift + left click just like with `register`  
+
+To launch Display with those settings, we can add options like this:
+
+     Display -gray -range 150 700 image.mnc -label label.mnc
 
 <img width="912" alt="Display2" src="https://github.com/user-attachments/assets/bdd1703d-86d6-4935-86ed-f12e1c9149d1">
 
