@@ -1,5 +1,5 @@
 By Etienne Aumont  
-Based on material provided over the years by Camille Legault-Denis and Arthur C. Macedo  
+Based on material provided over the years by Camille Legault-Denis
 
 To better use this guide, I recommend you first get acquainted with the [BASH commands](https://github.com/TNL-MCSA/Tutorials/wiki/BASH-tutorial-(Linux-and-MacOS-command-prompt)) first  
 **For further MincTools documentation (syntax, options, etc), I highly recommend visiting the [Minc Github](http://bic-mni.github.io/man-pages/)**
