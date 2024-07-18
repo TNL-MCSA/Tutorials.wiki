@@ -1,26 +1,51 @@
 ## Memory tests
 
-### AFLT/Aggies
-**Aggie Figure Learning Test**
-
-The participant has to learn a list of 15 simple figures. There are 5 learning trials followed by 1 trial with a different list. Afterward, the first list has to be identified in 3 recall/recognition trials.
 ### FCSRT
 **Free and Cued Selective Reminding Test**
 
-In this test, the participant is presented with sheets with 4 pictures. They are asked to point towards the picture representing one category (e.g. fruit: grape), then name it. After this, the participant has to recall the word. This is done for 16 words.  If they miss, they are told what the missing word was and promped to repeat it. After the learning, there is an interference (counting down from 100 by 3s. Then, there are 3 immediate recal trials where, in case of failure to recall one word, they are cued with the category of the missing words (e.g. what was the fruit?). There is a delayed recall after ~20 mins
+This test consists of 3 main components:
+* Learning phase: the participant is presented with sheets with 4 pictures. They are asked to point towards the picture representing one category (e.g. fruit: grape), and then name it. After this, the participant has to recall the word. This is done for 16 words. If they miss, they are told what the missing word was and prompted to repeat it. 
+* Immediate recall: after a short interference (counting down from 100 by 3s), there are 3 immediate recall trials where, in case of failure to recall one word, they are cued with the category of the missing words (e.g. what was the fruit?). It they still fail to recall, they are reminded what the word was. 
+* Delayed recall: after ~20 mins, they have a chance to recall the words freely. Afterward, missing words are cued to give them a second chance. 
 
 ### RAVLT
 **Rey Audory Verbal Learning Test**  
 
-The participant is presented auditorially with a list of 15 words. They have to recall them freely afterward. This is repeated 5 times for the learning phase (a1 to a5). Then, the participant is presented with an interference list (b1), which is followed by 3 recalls of the first list: immediate free recall (a6),  and 20+ mins later, delayed free recall (a7) and delayed recognition.
+The participant is auditorially presented with a list of 15 words, one at a time and has to recall them. There are 9 trials:
+* 5 learning trials consisting of a presentation of a word list A followed by a recall 
+* 1 distraction trial consisting of a presentation of a word list B followed by a recall
+* The immediate recall (IR), where the participant has to recall the list A
+* ~20 minutes later, a delayed recall (DR)
+* A recognition trial right after the DR where the participant has to say whether each of 50 words were in list A 
+
+### AFLT/Aggies
+**Aggie Figure Learning Test**
+
+The participant is visually presented with a set of 15 figures, one at a time and has to recall them. There are 9 trials:
+* 5 learning trials consisting of a presentation of the same set of figures followed by a recall 
+* 1 distraction trial consisting of a presentation of a different set of figures followed by a recall
+* The immediate recall (IR), where the participant has to recall the first set of figures
+* ~20 minutes later, a delayed recall (DR)
+* A recognition trial right after the DR where the participant has to say where each of 52 figures belong (15 from set A, 15 from set B and 22 distractors)  
 
 ### Logical memory
-**From the Weschler Memory Scale II**  
+**From the Weschler Memory Scale-III (WMS-III)**  
 
-The participant is told a story. He then has to recall it, including as many elements of the original story as possible. After a 20+ mins delay, the participant has to recall it again.
+The participant is told a story. He then has to recall it, including as many elements of the original story as possible.  
+After a 20+ mins delay, the participant has to recall it again.
+
+The original test has 2 stories, but we only use one of them. There is also a recognition trial tat we don't administer.
 
 ### Face-name association test
-A computerized task where faces are presented and identified with a name. Afterward, the participant has to recall the names associated with the faces. There is also a 20 mins delayed recall followed by a recognition where they have to if the name-face pair matches, if the name is new or if the name of another face was put there. 
+
+A computerized task that consists of associating faces with names.
+* Learning phase: first, the faces are presented and identified with a name 
+* Immediate recall: Faces are presented and the participant has to name them
+* Delayed recall: ~20 mins later, the same recall is done again
+* Recognition: a face and a name is presented, and the participant has to say if either:
+  * The name-face pair matches what was learned 
+  * The name is new to the test
+  * The name is one associated with another face showed during the test 
 
 ## Other tests 
 ### MOCA
