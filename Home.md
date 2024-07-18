@@ -15,6 +15,10 @@ So far, we have guides for:
 1. [MobaXTerm ](https://github.com/TNL-MCSA/Tutorials/wiki/MobaXTerm-(alternative-for-X2Go)) (to use the terminal on the lab's computers from your computer)
 2. [Installing & setting up a MincTools virtual machine on Windows](https://github.com/TNL-MCSA/Tutorials/wiki/Installing-&-setting-up-a-MincTools-virtual-machine-on-Windows)
 
+### R skills
+1. [Using GGPLOT](https://github.com/TNL-MCSA/Tutorials/wiki/GGPLOT-guide-for-R)
+2. [Regressions and mediations](https://github.com/TNL-MCSA/Tutorials/wiki/Regressions-and-mediations)  
+
 ### Other guides
 1. [Neuropsych battery description](https://github.com/TNL-MCSA/Tutorials/wiki/Neuropsych-battery-description)
 
