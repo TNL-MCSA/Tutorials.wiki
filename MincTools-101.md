@@ -20,6 +20,7 @@ To better use this guide, I recommend you first get acquainted with the [BASH co
 Before we do anything, if you're working on one of TNL's computers, you will probably need to activate Minc every time you open a session.
 
      source /opt/minc/1.9.18/minc-toolkit-config.sh
+     #If you're using the Minc VM, change "1.9.18" with "1.9.17"
 
 MincTools is a bioimaging processing software that works with 3D and 4D images in a Minc (.mnc) format. It's designed to be convenient and easy to edit. However, there are many other image formats out there.    
 * The Nifti (.nii) format is the most widely used in research and it has similar properties to the Minc format. 
