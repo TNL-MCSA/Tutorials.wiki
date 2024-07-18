@@ -3,7 +3,7 @@ Welcome to the TNL's tutorial wiki!
 ### Using Bash
 1. [BASH tutorial (Linux and MacOS command prompt)](https://github.com/TNL-MCSA/Tutorials/wiki/BASH-tutorial-(Linux-and-MacOS-command-prompt))
 2. [MincTools 101](https://github.com/TNL-MCSA/Tutorials/wiki/MincTools-101)
-3. [Image visualization and mask creation]
+3. [Image visualization and mask creation](https://github.com/TNL-MCSA/Tutorials/wiki/Image-visualization-and-mask-creation)
 
 ### Software to work from your own computer
 1. [X2Go]  (To connect remotely on the lab's computer)
