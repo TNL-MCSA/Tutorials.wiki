@@ -65,11 +65,24 @@ The labels will stay hidden even when you turn them on or off, but they will rea
 
 <img width="908" alt="Display3" src="https://github.com/user-attachments/assets/2db55676-992e-432b-94c7-1b8554cdd685">
 
-### Drawing a mask
+### Drawing a mask 
 
-* Interacting with the mouse is the same as with register, but with the addition of the right-click
-  * Right-click alone: paints with the designated label (default = 1)
-  * Shift + right-click: applies the erase paint (default = 0)
-  * You can cancel your last move by using CTRL + Z
+Let's say I want to draw a mask of the entorhinal and transentorhinal cortex on the MNI-152 standard image. Images related to this standard template are available [here](https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009), including brain region labels and many different types of images depending on your preferences. Here, I'm using the symmetrical 09b with high resolution.  
 
+Before getting started, always adjust your image to maximize the contrast between your target and your non-target areas. **It doesn't have to look good.** 
+* In my case, the entorhinal cortex has a signal between 50 and 60, so I've adjusted my range between 40 and 70.  
+Compare these two images: the first with a range 40-70 and the second, with a range 10-90  
+<img width="520" alt="High-contrast" src="https://github.com/user-attachments/assets/d8e5600b-2dd4-4ba7-bdfe-95734757fe9d">
+<img width="500" alt="low-contrast" src="https://github.com/user-attachments/assets/54f3bb7d-10bc-4f8d-897e-af0e0a2491a1">  
+
+To draw masks, we use the right-click:
+* Right-click alone: paints with the designated label (default = 1)
+* Shift + right-click: applies the second paint (default = 0 - it erases)
+* You can cancel your last move by using CTRL + Z  
+
+In addition, we will mostly use the F (segmenting) menu with the following options:
+* D to change the paint color
+* 1 to change the second paint color (if you want to draw 2 masks at the same time)
+* F changes the paint brush size  
+<img width="556" alt="Paint 1" src="https://github.com/user-attachments/assets/ed45bbae-d78f-4549-9f6f-957279edf217">
 
