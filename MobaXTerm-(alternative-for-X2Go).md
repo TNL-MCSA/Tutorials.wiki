@@ -33,10 +33,10 @@ After opening MobaXTerm, open the “Sessions” menu on the top left. Click “
 Click on your new shortcut to open a new tab in MobaXTerm, where you will be prompted to enter your password. Enter it and voila! You are connected!  
 Once you have connected, find the check-box in the lower left of your screen labeled “Follow terminal folder”. Click that. It will allow the file GUI to match the contents of your location on the terminal.   
 
-![Setting up](https://github.com/user-attachments/assets/070abdd0-2f51-43ad-8500-fd0de499e818)
+![Setting up](https://github.com/user-attachments/assets/ab19a07d-21b6-4c32-90fb-fcb801c44c51)
 
 Now, when you navigate to a location on a server, you’ll be able to see the directories and files constantly in the left-side GUI.  
 There are download and upload buttons in the file viewer GUI to exchange data from your local machine and the server with ease. There is even drag-and-drop functionality. To open files without downloading them locally, you can double-click files to open and edit them, and then save them to the server.  
 
-![Navigating](https://github.com/user-attachments/assets/897b6c80-e684-4b2b-9030-6de20e105924)
+![Navigating](https://github.com/user-attachments/assets/4ed7a157-7c18-46b6-9b22-67871035e0e9)
 
