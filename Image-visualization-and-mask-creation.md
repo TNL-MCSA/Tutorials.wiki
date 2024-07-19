@@ -72,8 +72,8 @@ Let's say I want to draw a mask of the entorhinal and transentorhinal cortex on 
 Before getting started, always adjust your image to maximize the contrast between your target and your non-target areas. **It doesn't have to look good.** 
 * In my case, the entorhinal cortex has a signal between 50 and 60, so I've adjusted my range between 40 and 70.  
 Compare these two images: the first with a range 40-70 and the second, with a range 10-90  
-<img width="520" alt="High-contrast" src="https://github.com/user-attachments/assets/d8e5600b-2dd4-4ba7-bdfe-95734757fe9d">
-<img width="500" alt="low-contrast" src="https://github.com/user-attachments/assets/54f3bb7d-10bc-4f8d-897e-af0e0a2491a1">  
+<img width="390" alt="High-contrast" src="https://github.com/user-attachments/assets/d8e5600b-2dd4-4ba7-bdfe-95734757fe9d">
+<img width="375" alt="low-contrast" src="https://github.com/user-attachments/assets/54f3bb7d-10bc-4f8d-897e-af0e0a2491a1">  
 
 To draw masks, we use the right-click:
 * Right-click alone: paints with the designated label (default = 1)
