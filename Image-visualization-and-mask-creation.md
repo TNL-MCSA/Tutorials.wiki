@@ -112,7 +112,9 @@ You'll draw the mask slice by slice using the + and - keys until you find the ot
 Slice example:  
 <img width="329" alt="Anterior slice" src="https://github.com/user-attachments/assets/4af26fbb-b02e-497c-8c11-fae52ed1c6e5">  
 
-At the end of the drawing, look for inconsistencies by looking at all 3 views. For example, you can see that, on the sagittal view, I've been inconsistent in delineating the border between entorhinal and transentorhinal regions.  
+### Reviewing your mask
+
+When you've gone through all the slices, look for inconsistencies by looking at all 3 views. For example, you can see that, on the sagittal view, I've been inconsistent in delineating the border between entorhinal and transentorhinal regions.  
 <img width="770" alt="Middle slice" src="https://github.com/user-attachments/assets/15676114-8e7a-41dc-b36e-4d7243fb65ac">  
 
 The most time-consuming process is to review the slices so that they are consistent with one another. Here, we see how the borders of the entorhinal (Red) cortex vary a little bit in the sagittal view.  
