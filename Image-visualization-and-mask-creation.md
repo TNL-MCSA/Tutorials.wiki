@@ -125,4 +125,8 @@ The most time-consuming process is to review the slices so that they are consist
 To save an image file, leave the segmenting menu (spacebar) and go into the file menu (T). Save the labels (W) at the desired location.   
 <img width="1189" alt="Saving" src="https://github.com/user-attachments/assets/0f667afb-4976-4184-a117-eac2cce0f85b">
 
+### Additional tips and tricks
+
+* For large areas with details contours, you can use a small brush to draw the contours, place the cursor in the center of the contoured area, and press E to fill the contour.
+* If your region is similar from slice to slice, press H to bring the segmentation of the previous slice onto the one you've working on.
 
