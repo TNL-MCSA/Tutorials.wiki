@@ -27,7 +27,7 @@ In general, we will "Sync" the images. Click on the "Not Synced" button in the t
 
 ## Display
 
-Display is built on the same principles as register, but it is focused on visualizing one single image. You'll typically enter something like:
+Display is built on the same principles as register, but it is focused on visualizing one single image. It possible to visualize two overlayed images (e.g. PET and MRI) at the same time. To view one image + a mask, you'll typically enter something like:
 
      Display image.mnc -label mask.mnc
 
@@ -65,15 +65,20 @@ The labels will stay hidden even when you turn them on or off, but they will rea
 
 <img width="908" alt="Display3" src="https://github.com/user-attachments/assets/2db55676-992e-432b-94c7-1b8554cdd685">
 
-### Drawing a mask 
+## Drawing a mask using Display
+
+### Preparing the image
 
 Let's say I want to draw a mask of the entorhinal and transentorhinal cortex on the MNI-152 standard image. Images related to this standard template are available [here](https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009), including brain region labels and many different types of images depending on your preferences. Here, I'm using the symmetrical 09b with high resolution.  
 
 Before getting started, always adjust your image to maximize the contrast between your target and your non-target areas. **It doesn't have to look good.** 
 * In my case, the entorhinal cortex has a signal between 50 and 60, so I've adjusted my range between 40 and 70.  
+
 Compare these two images: the first with a range 40-70 and the second, with a range 10-90  
 <img width="390" alt="High-contrast" src="https://github.com/user-attachments/assets/d8e5600b-2dd4-4ba7-bdfe-95734757fe9d">
 <img width="375" alt="low-contrast" src="https://github.com/user-attachments/assets/54f3bb7d-10bc-4f8d-897e-af0e0a2491a1">  
+
+### Drawing options overview
 
 To draw masks, we use the right-click:
 * Right-click alone: paints with the designated label (default = 1)
@@ -84,5 +89,38 @@ In addition, we will mostly use the F (segmenting) menu with the following optio
 * D to change the paint color
 * 1 to change the second paint color (if you want to draw 2 masks at the same time)
 * F changes the paint brush size  
-<img width="556" alt="Paint 1" src="https://github.com/user-attachments/assets/ed45bbae-d78f-4549-9f6f-957279edf217">
+<img width="556" alt="Paint 1" src="https://github.com/user-attachments/assets/ed45bbae-d78f-4549-9f6f-957279edf217">  
+
+It seems like 1.2mm is the ideal radius to draw the cortex. Let's also set the second paint to 2 so that we can draw the entorhinal and the transentorhinal cortex in parallel.
+
+### Where to start
+
+This is an anatomical segmentation, but we could apply the same principle by basing ourselves on a PET overlay image using different criteria do delineate the region. 
+* First, let's find the first slice to draw. For this, I recommend looking at all 3 views.
+* The "+" and "-" keys next to the numpad are also particularly useful for segmenting: They will move you up or down one slice. 
+* Here, I'm looking for the first slice posterior to the bend in the rhinal sulcus.  
+
+<img width="805" alt="After the bend" src="https://github.com/user-attachments/assets/8b1a1d7e-4333-46ce-882d-4fedd3f224c7">  
+
+And this is right before the bend, the rhinal sulcus has a completely different orientation.  
+<img width="373" alt="Before the bend" src="https://github.com/user-attachments/assets/76d1b3ec-55ef-4d65-8ae5-682d0b6895c0">
+
+### Drawing process
+
+You'll first draw the mask on one view - the most informative one. Here, the coronal view is ideal.  
+You'll draw the mask slice by slice using the + and - keys until you find the other end of your region.  
+Slice example:  
+<img width="329" alt="Anterior slice" src="https://github.com/user-attachments/assets/4af26fbb-b02e-497c-8c11-fae52ed1c6e5">  
+
+At the end of the drawing, look for inconsistencies by looking at all 3 views. For example, you can see that, on the sagittal view, I've been inconsistent in delineating the border between entorhinal and transentorhinal regions.  
+<img width="770" alt="Middle slice" src="https://github.com/user-attachments/assets/15676114-8e7a-41dc-b36e-4d7243fb65ac">  
+
+The most time-consuming process is to review the slices so that they are consistent with one another. Here, we see how the borders of the entorhinal (Red) cortex vary a little bit in the sagittal view.  
+<img width="650" alt="Posterior slice" src="https://github.com/user-attachments/assets/80679bb5-4ac0-48ce-8042-821b3544dcf6">
+
+### Saving your mask
+
+To save an image file, leave the segmenting menu (spacebar) and go into the file menu (T). Save the labels (W) at the desired location.   
+<img width="1189" alt="Saving" src="https://github.com/user-attachments/assets/0f667afb-4976-4184-a117-eac2cce0f85b">
+
 
