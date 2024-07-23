@@ -18,3 +18,4 @@ Welcome to the TNL's tutorial wiki!
 
 ### Other guides
 1. [Neuropsych battery description](https://github.com/TNL-MCSA/Tutorials/wiki/Neuropsych-battery-description) 
+2. [Writing your (first) paper](https://github.com/TNL-MCSA/Tutorials/wiki/Writing-your-(first)-paper)
