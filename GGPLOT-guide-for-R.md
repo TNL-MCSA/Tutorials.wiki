@@ -18,10 +18,12 @@ By Etienne Aumont
 	   library(ggsignif) #for group comparison bars within plots
 	   library(pROC) #for ROC
 	   library(pheatmap) #for heatmaps
-	   library(ComplexHeatmap) #other heatmap package
 	   library(paletteer) #fun optional color palettes
 	   library(RColorBrewer) #optional color package
-
+	   library(ComplexHeatmap) #other heatmap package to install this one, you need to go through bioconductor:
+	   if (!require("BiocManager", quietly = TRUE))
+	       install.packages("BiocManager")
+	   BiocManager::install("ComplexHeatmap")
 
 ## 2. Data preparation 
 I typically correct my variables for covariates used in the analyses that my graphs depict so that they are closer to the data in my analyses. 
