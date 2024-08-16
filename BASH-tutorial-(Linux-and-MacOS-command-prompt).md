@@ -30,11 +30,11 @@ By Etienne Aumont
 `rm     `Deletes a file  
 `rmdir  `Deletes a directory  
 `echo   `Displays what comes after  
-`tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
-`history`To access your terminal history
-`grep   `A search function that can be used to print a specific piece of information
-`nohup  `To run programs in the background
-`cat    `To grab string (text) information from a file
+`tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)  
+`history`To access your terminal history  
+`grep   `A search function that can be used to print a specific piece of information  
+`nohup  `To run programs in the background  
+`cat    `To grab string (text) information from a file  
 
 **Action keys & tips**  
 * "Tab" key: Autocomplete (for files/directories)  
