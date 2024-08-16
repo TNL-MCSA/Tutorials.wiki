@@ -10,9 +10,9 @@ By Etienne Aumont
 2.1 Rationale  
 2.2 Basic loop structure + examples  
 2.3 For loops with 2 variables  
-3. Advanced functions
-3.1 Grabbing information
-3.2 Running things in the background
+3. Advanced functions  
+3.1 Grabbing information  
+3.2 Running things in the background  
 3.3 Editing files directly in the terminal  
 
 ## 1. Basic BASH commands
