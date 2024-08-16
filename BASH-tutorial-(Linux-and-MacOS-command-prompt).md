@@ -216,4 +216,16 @@ For example, you can edit your configuration file using
 
          nano .bashrc
 
-This will allow you, for example, to set python to activate when you open a new terminal. 
+This will allow you, for example, to set python (or conda) to activate when you open a new terminal.   
+![Screenshot from 2024-08-16 15-11-17](https://github.com/user-attachments/assets/c2b5114f-4230-4312-ae28-cb4da6072d26)
+
+To move around, you can scroll or use the arrows. use the Ctrl key to use the options identified at the bottom. Here, I've added:  
+
+     source /data/data05/vfonov/conda/etc/profile.d/conda.sh
+
+It was commented out and replaced automatically by conda.  
+I also wanted conda to automatically launch my own environment, which I had previously created. To do so, I added:   
+
+     conda activate etienne
+
+My environment is set within my own disc space, so I could install new packages.
