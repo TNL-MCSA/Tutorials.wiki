@@ -10,6 +10,10 @@ By Etienne Aumont
 2.1 Rationale  
 2.2 Basic loop structure + examples  
 2.3 For loops with 2 variables  
+3. Advanced functions
+3.1 Grabbing information
+3.2 Running things in the background
+3.3 Editing files directly in the terminal  
 
 ## 1. Basic BASH commands
 
@@ -27,6 +31,10 @@ By Etienne Aumont
 `rmdir  `Deletes a directory  
 `echo   `Displays what comes after  
 `tar    `For un-compression. (Use option -xzf for files ending in .tar.gz)
+`history`To access your terminal history
+`grep   `A search function that can be used to print a specific piece of information
+`nohup  `To run programs in the background
+`cat    `To grab string (text) information from a file
 
 **Action keys & tips**  
 * "Tab" key: Autocomplete (for files/directories)  
@@ -156,6 +164,11 @@ The function looks good, we can now run it:
 	do mv $i "${i:0:7}"O"${i:7:100}" ; #Adding an "O" at the end of the ID to bring it to 8 characters long
 	done
 
+**Inputting text file values into the loop**
+
+       for I in $cat path/to/file.txt ; do echo $i ; done 
+       #will print all of the values in the .txt file. It reads the lines one by one.
+
 ### 2.3 For loop with 2 variables
 
 You can add variables in your for loop that is generated based on the text output of a command within the loop using something like 
@@ -174,3 +187,26 @@ Echo means outputting the command's result as text
 
 	for i in FEOBV*.mnc ; do REF=$($echo mincstats -mask c2xSVBSS_er.mnc -mask_binvalue 1 $i -mean -quiet) ; 
 	mincmath -div -const $REF $i s"${i:0:13}"_PrevST_SUVR.mnc ; done
+
+## 3 Advanced functions 
+
+### 3.1 Grabbing information
+
+
+### 3.2 Running things in the background
+
+Using the `nohup` function, you can run tasks in the background. They will keep running even if you close the terminal or if you log out.  
+The function also allows you to store a log file so that you can later investigate if something went wrong.  
+This is useful when running long, computer-intensive tasks. The format looks like this:
+
+       nohup bash -c 'your command' > output.log &
+
+For example, I run partial volume correction on a reference region mask here and use the output to calculate the SUVR:
+
+       nohup bash -c 'for i in C*/*_ADNI.mnc B*/*_ADNI.mnc M*/*_ADNI.mnc N*/*_ADNI.mnc P*/*_ADNI.mnc S*/*_ADNI.mnc ; 
+       do REF=$($echo petpvc -i $i -m ../refMask_infCG.mnc -o ${i:0:14}/ref.txt --pvc gtm -x 2.4 -y 2.4 -z 2.4 | 
+       egrep -v 'Performing Geometric matrix method...') ; #to remove the petPVC processing message
+       mincmath -div -const $REF ${i:0:14}/${i:0:14}_native.mnc ${i:0:14}/${i:0:14}_native_SUVR.mnc ; 
+       done' > outputBroca.log &
+
+### 3.3 Editing files directly in the terminal
