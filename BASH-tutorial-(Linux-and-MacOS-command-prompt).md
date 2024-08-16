@@ -203,7 +203,7 @@ This is useful when running long, computer-intensive tasks. The format looks lik
 
 For example, I run partial volume correction on a reference region mask here and use the output to calculate the SUVR:
 
-       nohup bash -c 'for i in C*/*_ADNI.mnc B*/*_ADNI.mnc M*/*_ADNI.mnc N*/*_ADNI.mnc P*/*_ADNI.mnc S*/*_ADNI.mnc ; 
+       nohup bash -c 'for i in N*/*_ADNI.mnc ; 
        do REF=$($echo petpvc -i $i -m ../refMask_infCG.mnc -o ${i:0:14}/ref.txt --pvc gtm -x 2.4 -y 2.4 -z 2.4 | 
        egrep -v 'Performing Geometric matrix method...') ; #to remove the petPVC processing message
        mincmath -div -const $REF ${i:0:14}/${i:0:14}_native.mnc ${i:0:14}/${i:0:14}_native_SUVR.mnc ; 
