@@ -211,7 +211,7 @@ For example, I run partial volume correction on a reference region mask here and
 
 ### 3.3 Editing files directly in the terminal
 
-The nano function allows you to open code files and edit them. It's not the best text editor, but it can be convenient.  
+The `nano `function allows you to open code files and edit them. It's not the best text editor, but it can be convenient.  
 For example, you can edit your configuration file using   
 
          nano .bashrc
