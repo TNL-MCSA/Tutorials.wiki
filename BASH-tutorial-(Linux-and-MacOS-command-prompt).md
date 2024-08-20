@@ -169,9 +169,9 @@ The function looks good, we can now run it:
        for I in $cat path/to/file.txt ; do echo $i ; done 
        #will print all of the values in the .txt file. It reads the lines one by one.
 
-### 2.3 For loop with 2 variables
+### 2.3 For loop with several steps
 
-You can add variables in your for loop that is generated based on the text output of a command within the loop using something like 
+You can add steps in your for loop and use the output of the first step in the second one. To do so, use something like 
 
 `REF=$($echo [command you want the output of])`
 
@@ -187,6 +187,26 @@ Echo means outputting the command's result as text
 
 	for i in FEOBV*.mnc ; do REF=$($echo mincstats -mask c2xSVBSS_er.mnc -mask_binvalue 1 $i -mean -quiet) ; 
 	mincmath -div -const $REF $i s"${i:0:13}"_PrevST_SUVR.mnc ; done
+
+### 2.4 Loops with 2 variables
+
+The `for` function doesn't support more than one variable. However, you can use `while` to create 2 or more variables from a list file. The list file should look like this:
+
+      701_9301_20221104|701_9301_20221108
+      701_9302_20221104|701_9302_20221118
+      701_9303_20221104|701_9303_20221202
+      701_9304_20221104|701_9304_20221128
+      701_9305_20221104|701_9305_20230106
+      701_9306_20230309|701_9306_20221115
+      701_9307_20221219|701_9307_20221125
+      701_9308_20230105|701_9308_20221122
+      701_9308_20240514|701_9308_20240530  
+
+In this case, it contains IDs for 2 imaging modalities that were performed on a different date. I used this to create merged folders containing both image modalities like this:
+
+      cat /home/etienne/Desktop/list2.txt | while IFS='|' read i j ; 
+      do cp $j/${j:0:14}_t1.mnc ../MK/$i/${j:0:8}_t1.mnc ; 
+      done
 
 ## 3 Advanced functions 
 
