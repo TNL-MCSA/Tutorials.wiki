@@ -25,7 +25,7 @@ The command to launch ASHS looks like this:
        $ASHS_ROOT/bin/ashs_main.sh -P -I subject_ID -a /path/to/atlas/directory -g image_file -f image_file -w subject_directory
 
 The second image, after the -f option, is for when you have a T2-weighted image. It will consider both sequences. When using T1 images, just enter the same image twice (under -f and -g).  
-The -P option is to run it with multiple cores using Parallel. It should be already functional on most lab computers. This option cuts the processing time by ~75%.  
+The -P option is to run it with multiple cores using Parallel. It should be already functional on most lab computers. This option cuts the processing time by ~80%.  
 I recommend running ASHS on 1 subject to start with, verify if it works. You'll know it does when files are created in the `subject_directory/final/`.  
 
 When it works, you can run ASHS on several subjects with a `for` loop and the `nohup` function like this:  
