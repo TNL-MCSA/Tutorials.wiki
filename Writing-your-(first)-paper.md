@@ -1,4 +1,6 @@
 By Joseph Therriault  
+
+
 Here are some tips that I hope are helpful when it comes to writing your first paper. Maybe they can be applied to your next papers too. Starting to write is daunting but here I try to break it down step-by-step into something that is hopefully more manageable.
 
 ## 1: Prepare all your figures, including figure legends
