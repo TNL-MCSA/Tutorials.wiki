@@ -1,4 +1,4 @@
-By Étienne Aumont   
+By Etienne Aumont   
 
 
 Automated Segmentation of Hippocampal Subfields (ASHS) is an automatic segmentation tool specialized in identifying low-contrast anatomical regions.  
