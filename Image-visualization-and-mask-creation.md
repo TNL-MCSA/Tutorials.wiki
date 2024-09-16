@@ -1,3 +1,6 @@
+By Étienne Aumont  
+
+
 MincTools offers two main options for visualization:
 1. `register` is ideal to look at several images of different modalities (PET & MRI) and/or different subjects in the same space.  
 2. `Display` is ideal to look at one specific image and overlay it with masks. It has more options than `register`.  
