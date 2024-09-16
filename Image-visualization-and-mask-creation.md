@@ -1,4 +1,4 @@
-By Étienne Aumont  
+By Etienne Aumont  
 
 
 MincTools offers two main options for visualization:
