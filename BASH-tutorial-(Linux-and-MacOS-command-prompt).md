@@ -9,7 +9,7 @@ By Etienne Aumont
 2. For loops  
 2.1 Rationale  
 2.2 Basic loop structure + examples  
-2.3 Multi-step for loops
+2.3 Multi-step for loops  
 2.4 Loops with 2 variables  
 3. Advanced functions  
 3.1 Grabbing information  
