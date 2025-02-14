@@ -167,7 +167,7 @@ The function looks good, we can now run it:
 
 **Inputting text file values into the loop**
 
-       for I in $cat path/to/file.txt ; do echo $i ; done 
+       for I in $(cat path/to/file.txt) ; do echo $i ; done 
        #will print all of the values in the .txt file. It reads the lines one by one.
 
 ### 2.3 Multi-step for loops
