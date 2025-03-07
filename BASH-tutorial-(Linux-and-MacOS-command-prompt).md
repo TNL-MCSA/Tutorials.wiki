@@ -260,9 +260,10 @@ ssh command is used to switch to a different machine on Linux systems. It is use
 
 Example:  
   
-      ssh -Y anton
-      After that, start your RStudio, MATLAB, etc from that terminal, the program will then run on the specified machine - in this case, machine called 
-      anton.  
+      ssh -Y anton  
+
+After that, start your RStudio, MATLAB, etc from that terminal, the program will then run on the specified machine - in this case, the machine called 
+anton.  
 
 List of fast machines that can be used for heavier computations:  
 
