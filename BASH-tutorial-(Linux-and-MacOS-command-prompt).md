@@ -1,6 +1,6 @@
 By Etienne Aumont
 
-## Table of content
+## Table of contents
 
 1. Basic BASH commands  
 1.1 BASH cheatsheet  
@@ -15,6 +15,7 @@ By Etienne Aumont
 3.1 Grabbing information  
 3.2 Running things in the background  
 3.3 Editing files directly in the terminal  
+3.4 Running things on another computer  
 
 ## 1. Basic BASH commands
 
@@ -249,4 +250,6 @@ I also wanted conda to automatically launch my own environment, which I had prev
 
      conda activate etienne
 
-My environment is set within my own disc space, so I could install new packages.
+My environment is set within my own disc space, so I could install new packages.  
+
+### 3.4 Running things on another computer  
