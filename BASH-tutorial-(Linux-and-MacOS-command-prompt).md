@@ -37,6 +37,7 @@ By Etienne Aumont
 `grep   `A search function that can be used to print a specific piece of information  
 `nohup  `To run programs in the background  
 `cat    `To grab string (text) information from a file  
+`ssh    `To connect to a server or different machine  
 
 **Action keys & tips**  
 * "Tab" key: Autocomplete (for files/directories)  
