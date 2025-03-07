@@ -252,4 +252,18 @@ I also wanted conda to automatically launch my own environment, which I had prev
 
 My environment is set within my own disc space, so I could install new packages.  
 
-### 3.4 Running things on another computer  
+### 3.4 Running things on another computer [when working on TRIAD computers] 
+   
+ssh command  
+
+ssh command is used to switch to a different machine on Linux systems. It is useful for our TNL lab operations because most of the better machines are located outside the lab. If option '-Y' is specified, it would allow graphics forwarding, so that programs with graphical user interface (like RStudio, MATLAB, etc) will look the same way as on the local machine.  
+
+Example:  
+  
+      ssh -Y anton
+      After that, start your RStudio, MATLAB, etc from that terminal, the program will then run on the specified machine - in this case, machine called 
+      anton.  
+
+List of fast machines that can be used for heavier computations:  
+
+adie, agraval, anton, aran, bastian, beck, beevor, bender
