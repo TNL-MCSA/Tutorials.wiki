@@ -43,7 +43,8 @@ First, define your model with image type, the variables and role in your model (
 * Whole head: `/data/data02/brandon/Templates/mni_adni/mni_adni.mnc`  
 * Grey matter: `/data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc`  
 * Grey and white matter (no CSF): `/data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc`    
-**Note:** The “multivalueVariables” input should include all of the images in your model.
+  
+**Note:** The “multivalueVariables” input should include all of the images in your model.  
 **Note:** The “categoricalVars” input should include all of the categorical variables in your model. There is no special command for specifying continuous variables. 
 
 Example:  
