@@ -24,12 +24,14 @@ VoxelStats is a MATLAB package that allows us to run models that…
        #if your default matlab is a different version:   
        /opt/matlab/R2018a/bin/matlab  
 
+**Note:** Other MATLAB might have issues with writing the files at the end of the process
+
 **Step 2: add the modified VoxelStats package to your MATLAB path:**  
 
        >> addpath(genpath('/data/data02/brandon/bin/VoxelStats'))
 
 **Step 3: input your data file. **   
-Have .xlsx sheet with your data that you wish to analyze.  
+MATLAB uses Excel format. Have .xlsx sheet with your data that you wish to analyze.  
 **NOTE**: it must have no blanks in ANY variable that you wish to use.   
 To tell MATLAB that this .xlsx file is what you'd like to use for the data table:   
 
@@ -40,9 +42,8 @@ To tell MATLAB that this .xlsx file is what you'd like to use for the data table
 First, define your model with image type, the variables and role in your model (same as the lm() function in R), in addition to specifying which variables are images and which are categorical.  
 
 **Note:** You should use a mask that corresponds to the area you're interested in, such as:  
-* Whole head: `/data/data02/brandon/Templates/mni_adni/mni_adni.mnc`  
-* Grey matter: `/data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc`  
-* Grey and white matter (no CSF): `/data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc`    
+* Grey matter(ish): `/data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc`  
+* Whole brain (no CSF): `/data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc`    
   
 **Note:** The “multivalueVariables” input should include all of the images in your model.  
 **Note:** The “categoricalVars” input should include all of the categorical variables in your model. There is no special command for specifying continuous variables. 
@@ -72,7 +73,7 @@ Run the model and save the resulting MATLAB environment
 
 ## 3. Adjusting and saving the results  
 
-First, perform the multiple comparisons correction to obtain adjusted thresholds for your t-map  
+First, perform the multiple comparisons correction to obtain adjusted t-values   
 **Note:** In creating the corrected_stats_mat file, you will need to select the predictor of interest to name in the VoxelStatsDoRFT function. Here, we are using the predictor “plasma_ptau217_lumipulse”.  
 
 	>> image_dims = [slices_p image_height_p image_width_p];
@@ -83,7 +84,7 @@ First, perform the multiple comparisons correction to obtain adjusted thresholds
 	>> corrected_stats_mat = VoxelStatsDoRFT( c_struct.tValues.plasma_ptau217_lumipulse, image_dims, search_vol, voxel_num, fwhm, df, pfdr, clus_th);
 
 
-Finally, write the results to a NifTI or MINC image
+Finally, write the results to a NifTI image (The write MINC function is broken)
 **Note:** you will need to repeat steps 7 and 8 for each predictor of interest for which you’d like to make a corrected t-value map.  
 **Note:** the directory in which you wish to save the t-value map needs to be created beforehand.  
 **Note:** the final input is the mask file that you used to create the model, back in step 4.  
