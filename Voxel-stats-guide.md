@@ -13,7 +13,7 @@ VoxelStats is a MATLAB package that allows us to run models that…
 
 1. Setting up    
 2. Preparing models  
-3. Using the results  
+3. Adjusting and saving the results  
 
 
 ## 1. Setting up VoxelStats  
@@ -69,7 +69,7 @@ Run the model and save the resulting MATLAB environment
 	>> VoxelStatsLM( imageType, stringModel, mainDataTable_full, mask_file, multivalueVariables, categoricalVars, ‘mdt.QC==1’);  
         save(‘/data/data02/tevy/try/voxelstat_nav_plasma217_cor_mk_0220/voxelstat_nav_217_cor_mk.mat’);
 
-## 3. Using the results  
+## 3. Adjusting and saving the results  
 
 First, perform the multiple comparisons correction to obtain adjusted thresholds for your t-map  
 **Note:** In creating the corrected_stats_mat file, you will need to select the predictor of interest to name in the VoxelStatsDoRFT function. Here, we are using the predictor “plasma_ptau217_lumipulse”.  
