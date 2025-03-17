@@ -40,9 +40,9 @@ To tell MATLAB that this .xlsx file is what you'd like to use for the data table
 First, define your model with image type, the variables and role in your model (same as the lm() function in R), in addition to specifying which variables are images and which are categorical.  
 
 **Note:** You should use a mask that corresponds to the area you're interested in, such as:  
-* Whole head: /data/data02/brandon/Templates/mni_adni/mni_adni.mnc  
-* Grey matter: /data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc  
-* Grey and white matter (no CSF): /data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc  
+* Whole head: `/data/data02/brandon/Templates/mni_adni/mni_adni.mnc`  
+* Grey matter: `/data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc`  
+* Grey and white matter (no CSF): `/data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc`    
 **Note:** The “multivalueVariables” input should include all of the images in your model.
 **Note:** The “categoricalVars” input should include all of the categorical variables in your model. There is no special command for specifying continuous variables. 
 
