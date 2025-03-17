@@ -15,7 +15,7 @@ Welcome to the TNL's tutorial wiki!
 1. [Using GGPLOT (R)](https://github.com/TNL-MCSA/Tutorials/wiki/GGPLOT-guide-for-R)
 2. [Regressions and mediations (R)](https://github.com/TNL-MCSA/Tutorials/wiki/Regressions-and-mediations)
 3. [RMINC (R & BASH)](https://github.com/TNL-MCSA/Tutorials/wiki/RMINC)  
-4. [VoxelStats]
+4. [VoxelStats](https://github.com/TNL-MCSA/Tutorials/wiki/Voxel-stats-guide)
 
 ### Other guides
 1. [Neuropsych battery description](https://github.com/TNL-MCSA/Tutorials/wiki/Neuropsych-battery-description) 
