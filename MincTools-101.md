@@ -143,7 +143,7 @@ To calculate mean values within a region of interest, we use `mincstats`
 You can request several other things apart from the mean, just enter -help to see your options.  
 Something else that can be useful is obtaining the voxel count of a mask. 
 
-      mincstats –mask mask.mnc –mask_binvalue 1 -count
+      mincstats mask.mnc –mask_binvalue 1 -count
 
 
 It's also possible to obtain statistics about voxels that correspond to a criteria. For example:
