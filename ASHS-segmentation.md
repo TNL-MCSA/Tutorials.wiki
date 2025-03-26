@@ -8,7 +8,7 @@ It is best used in a Linux OS
 To run ASHS, you'll need 3 folders:  
 * The ASHS software (ashs-fastashs_beta), found in my data03 directory. It can only be run from the home directory; copy it on your desktop.
 * An atlas with the right structure. One is in my data03 directory (ashsT1_atlas_upennpmc_wm_07172023). It's designed for T1 1mm images in older adults. There is another one for higher-resolution T2 images found on the ASHS website. Otherwise, it's fairly easy to build an atlas following the instructions found [here](https://sites.google.com/view/ashs-dox/local-ashs/building-an-atlas-for-t1-mri?authuser=0)  
-* A well-structured directory with the images (in .nii) to be segmented and subdirectories for each image.  
+* A well-structured directory with the images **(in .nii)** to be segmented and subdirectories for each image.  
   
 Tip: For the third one, I assembled the MRI in a directory and, while in this directory, created subdirectories with a loop like this one:
 
@@ -39,7 +39,7 @@ When it works, you can run ASHS on several subjects with a `for` loop and the `n
           #this will store the log file in the current directory. Use different names for different computers.
 
 ## 3. ASHS output
-You'll find the output in the subject's directory, containing ~1100 files. Only the files in `final/` are of use to us. The rest of the files (most of all, `bootstrap/` and `coregistration/`, which account for ~80% of the directory's size) can be deleted if disk space is a constraint.   
+You'll find the output in the subject's directory, containing ~1100 files. Only the files in `final/` are of use to us. The rest of the files (most of all, `bootstrap/` and `multiatlas/`, which account for ~80% of the directory's size) can be deleted if disk space is a constraint.   
 I recommend moving each image inside of the output directory once the segmentation is complete.  
 
 ASHS gives 2 types of outputs: .txt files containing the volume of each region and .nii.gz files containing the region masks. Left and right hemispheres are separated.  
