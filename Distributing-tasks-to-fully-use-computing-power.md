@@ -1,13 +1,13 @@
 By Etienne Aumont, with the guidance of Gleb Bezgin  
 With this guide, You'll learn how to make tasks run exponentially faster.  
 
- **ASHS run time**                                                  **mnc2nii**
- **Lab computer: **            40-60 mins                           **Lab computer: **       ~1 sec  
- **Lab computer, with -P:**    15-20 mins                           **Anton: **              ~0.4 sec  
- **Anton with -P:**            8 mins                               **Anton with parallel:** **~0.027 sec**   
- **Anton with -P + parallel:** ~90 secs (24 images in 35 mins)  
- **Slurm with -P:**            **11.6 secs** (1104 images in 3h34)  
- *-P stands for the parallel option built-in ASHS  
+     ASHS run time                                                  mnc2nii
+     Lab computer:             40-60 mins                           Lab computer:        ~1 sec  
+     Lab computer, with -P:    15-20 mins                           Anton:               ~0.4 sec  
+     Anton with -P:            8 mins                               Anton with parallel: ~0.027 sec   
+     Anton with -P + parallel: ~90 secs (24 images in 35 mins)  
+     Slurm with -P:            11.6 secs (1104 images in 3h34)  
+     *-P stands for the parallel option built-in ASHS  
 
 ## Table of contents
 
@@ -47,3 +47,5 @@ More complex tasks such as ASHS may also use parallel with an in-built option. (
 For very heavy computing, you can use an even more powerful method that distributes tasks across the Burnside supercomputers. For example, after converting my 1104 MRIs, I wanted to run the ASHS segmentation. One segmentation takes ~30 mins on the lab's computer, down to 15 mins with parallel.
 
 
+
+***
