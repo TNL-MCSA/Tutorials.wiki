@@ -42,21 +42,18 @@ Command lines are generally run on a single computer core. However, the lab's co
      cat imageconversion.txt | parallel  
        #Second, run the lines in parallel  
 
-More complex tasks such as ASHS may also use parallel with an in-built option. (see the `-P` option in the ASHS guide). However, they only make individual tasks run more quickly. If you need to run several tasks, the paralleled loop will be more efficient.   
+More complex tasks such as ASHS may also use parallel with an in-built option. (see the `-P` option in the ASHS guide). However, they only make individual jobs run more quickly. If you need to run several tasks, the paralleled loop will be more efficient.   
 
 For longer tasks, I recommend using `nohup` to let it run without needing the terminal to be open and to store the logs in a file 
 
       nohup bash -c 'your command' > output.log &  
 
 
-
-
 ## 3. Distributing tasks to Burnside computers (SLURM)   
 
 ### 3.2 Preparing your jobs  
 
-
-For very heavy computing, you can use an even more powerful method that distributes tasks across the Burnside supercomputers. For example, after converting my 1104 MRIs, I wanted to run the ASHS segmentation. To do this, I first build the folder structure with `shell/`, `logs/` and `errors/` folders. 
+For very heavy computing, you can use an even more powerful method that distributes tasks across the Burnside cluster. For example, after converting my 1104 MRIs, I wanted to run the ASHS segmentation. To do this, I first build the folder structure with `shell/`, `logs/` and `errors/` folders. 
 
      mkdir shell  
      mkdir logs  
