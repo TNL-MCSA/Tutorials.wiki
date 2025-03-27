@@ -15,7 +15,7 @@ With this guide, You'll learn how to make tasks run exponentially faster.
 2. Using all computer cores (Parallel)  
 3. Distributing tasks to Burnside computers (SLURM)  
 3.1 Preparing your jobs  
-3.2 Running and Following-up on jobs  
+3.2 Running and following-up on jobs  
 
 ## 1. Connecting to other computers
 
@@ -78,7 +78,7 @@ Here, the loop does 5 things:
 4. clear superfluous files to avoid encumbering the disk  
 5. put all of this in a shell script  
 
-### 3.2 Running and Following-up on jobs  
+### 3.2 Running and following-up on jobs  
 
 Then, we run all of the scripts in a loop using SLURM:
 
