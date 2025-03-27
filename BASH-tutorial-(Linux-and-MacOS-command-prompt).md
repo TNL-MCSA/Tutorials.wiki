@@ -15,7 +15,6 @@ By Etienne Aumont
 3.1 Grabbing information  
 3.2 Running things in the background  
 3.3 Editing files directly in the terminal  
-3.4 Running things on another computer  
 
 ## 1. Basic BASH commands
 
