@@ -5,6 +5,7 @@ Welcome to the TNL's tutorial wiki!
 2. [MincTools 101](https://github.com/TNL-MCSA/Tutorials/wiki/MincTools-101)
 3. [Image visualization and mask creation](https://github.com/TNL-MCSA/Tutorials/wiki/Image-visualization-and-mask-creation)
 4. [ASHS segmentation](https://github.com/TNL-MCSA/Tutorials/wiki/ASHS-segmentation)
+5. [Distributing tasks to fully use computing power](https://github.com/TNL-MCSA/Tutorials/wiki/Distributing-tasks-to-fully-use-computing-power)
 
 ### Software to work from your own computer
 1. [X2Go]  (To connect remotely on the lab's computer)
