@@ -1,13 +1,9 @@
 By Etienne Aumont, with the guidance of Gleb Bezgin  
 With this guide, You'll learn how to make tasks run exponentially faster.  
 
-     ASHS run time                                                  mnc2nii
-     Lab computer:             40-60 mins                           Lab computer:        ~1 sec  
-     Lab computer, with -P:    15-20 mins                           Anton:               ~0.4 sec  
-     Anton with -P:            8 mins                               Anton with parallel: ~0.027 sec   
-     Anton with -P + parallel: ~90 secs (24 images in 35 mins)  
-     SLURM with -P:            11.6 secs (1104 images in 3h34)  
-     *-P stands for the parallel option built-in ASHS  
+  
+<img width="860" alt="image" src="https://github.com/user-attachments/assets/0044616b-42ab-4adf-9634-6e58f19ad98f" />
+
 
 ## Table of contents
 
