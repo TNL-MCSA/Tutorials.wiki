@@ -190,6 +190,14 @@ Echo means outputting the command's result as text
 	for i in FEOBV*.mnc ; do REF=$($echo mincstats -mask c2xSVBSS_er.mnc -mask_binvalue 1 $i -mean -quiet) ; 
 	mincmath -div -const $REF $i s"${i:0:13}"_PrevST_SUVR.mnc ; done
 
+**Adding equations into the mix**  
+Here, I want to automatically calculate the optimal range for Display based on the white matter signal intensity  
+
+    for i in train00* ; do REF=$($echo mincstats -mask $i/seg_left_t.mnc -mask_binvalue 20 $i/n4_mprage.mnc -mean -quiet);  
+    MIN=$(echo "$REF*0.275" |bc -l) ; MAX=$(echo "$REF*1.1" |bc -l); 
+    Display -gray -range $MIN $MAX $i/n4_mprage.mnc -label $i/seg_left.mnc ; done  
+
+
 ### 2.4 Loops with 2 variables
 
 The `for` function doesn't support more than one variable. However, you can use `while` to create 2 or more variables from a list file. The list file should look like this:
