@@ -196,8 +196,10 @@ Here, I want to automatically calculate the optimal range for Display based on t
 
     for i in train00* ;  
     do REF=$($echo mincstats -mask $i/seg_left_t.mnc -mask_binvalue 20 $i/n4_mprage.mnc -mean -quiet);  
-    MIN=$(echo "$REF*0.275" |bc -l) ; MAX=$(echo "$REF*1.1" |bc -l); 
-    Display -gray -range $MIN $MAX $i/n4_mprage.mnc -label $i/seg_left.mnc ; done  
+    MIN=$(echo "$REF*0.275" |bc -l) ; #calculating the min with an equation based on the WM value
+    MAX=$(echo "$REF*1.1" |bc -l); 
+    Display -gray -range $MIN $MAX $i/n4_mprage.mnc -label $i/seg_left.mnc ; 
+    done  
 
 
 ### 2.4 Loops with 2 variables
