@@ -182,7 +182,8 @@ Echo means outputting the command's result as text
 
 **Example: Standardize a PET image based on the signal in a ROI**
 
-	for file in * ; do REF=$($echo mincstats -mask ../../refMask_fullCG_res.mnc -mask_binvalue 1 $file -mean -quiet) ; 
+	for file in * ; 
+        do REF=$($echo mincstats -mask ../../refMask_fullCG_res.mnc -mask_binvalue 1 $file -mean -quiet) ; 
 	mincmath -div -const $REF "${file:0:15}"*_ST.mnc "${file:0:18}"_SUVR_ST.mnc ; done
 
 **A second example of ref region SUVR**
@@ -193,7 +194,8 @@ Echo means outputting the command's result as text
 **Adding equations into the mix**  
 Here, I want to automatically calculate the optimal range for Display based on the white matter signal intensity  
 
-    for i in train00* ; do REF=$($echo mincstats -mask $i/seg_left_t.mnc -mask_binvalue 20 $i/n4_mprage.mnc -mean -quiet);  
+    for i in train00* ;  
+    do REF=$($echo mincstats -mask $i/seg_left_t.mnc -mask_binvalue 20 $i/n4_mprage.mnc -mean -quiet);  
     MIN=$(echo "$REF*0.275" |bc -l) ; MAX=$(echo "$REF*1.1" |bc -l); 
     Display -gray -range $MIN $MAX $i/n4_mprage.mnc -label $i/seg_left.mnc ; done  
 
