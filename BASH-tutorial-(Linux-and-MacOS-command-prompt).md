@@ -9,8 +9,9 @@ By Etienne Aumont
 2. For loops  
 2.1 Rationale  
 2.2 Basic loop structure + examples  
-2.3 Multi-step for loops  
-2.4 Loops with 2 variables  
+2.3 Additional tools to name outputs
+2.4 Multi-step for loops  
+2.5 Loops with 2 variables  
 3. Advanced functions  
 3.1 Grabbing information  
 3.2 Running things in the background  
@@ -171,7 +172,30 @@ The function looks good, we can now run it:
        for I in $(cat path/to/file.txt) ; do echo $i ; done 
        #will print all of the values in the .txt file. It reads the lines one by one.
 
-### 2.3 Multi-step for loops
+### 2.3 Additional tools to name outputs
+
+Naming outputs can be complex when the inputs have different lengths. We can refer to landmarks within the name such as "." and "/".  
+ `%.*` removes anything after the first "."
+  
+    export i=x/y/file.nii.gz #to create our variable
+    echo ${i%.*}
+      > x/y/file
+    echo ${i%%.*}
+      > x/y/file.nii  #it removes what comes after the 2nd "."  
+
+It's the same idea for `#*.`, which removes everything before the first instance of what is right after the "."   
+
+    echo ${i#*.}
+      > nii.gz
+    echo ${i##*/}
+      > file.nii.gz
+
+There is also  `basename --`, which uses a different syntax to remove the directory path to keep only the file name
+
+    echo $(basename -- "$i")
+      > file.nii.gz
+
+### 2.4 Multi-step for loops
 
 You can add steps in your for loop and use the output of the first step in the second one. To do so, use something like 
 
@@ -202,7 +226,7 @@ Here, I want to automatically calculate the optimal range for Display based on t
     done  
 
 
-### 2.4 Loops with 2 variables
+### 2.5 Loops with 2 variables
 
 The `for` function doesn't support more than one variable. However, you can use `while` to create 2 or more variables from a list file. The list file should look like this:
 
@@ -225,7 +249,7 @@ In this case, it contains IDs for 2 imaging modalities that were performed on a 
 ## 3 Advanced functions 
 
 ### 3.1 Grabbing information
-
+Coming soon
 
 ### 3.2 Running things in the background
 
