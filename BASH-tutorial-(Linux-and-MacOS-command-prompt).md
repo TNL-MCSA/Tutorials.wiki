@@ -174,8 +174,8 @@ The function looks good, we can now run it:
 
 ### 2.3 Additional tools to name outputs
 
-Naming outputs can be complex when the inputs have different lengths. We can refer to landmarks within the name such as "." and "/".  
- `%.*` removes anything after the first "."
+Character number work fine when names have the same lengths at all times. Other simple tools can be used for when it's not the case such as referring to landmarks within the name such as "." and "/".  
+ `%.*` removes anything after the first ".", very useful for mni2nii and nii2mnc functions! 
   
     export i=x/y/file.nii.gz #to create our variable
     echo ${i%.*}
@@ -190,7 +190,7 @@ It's the same idea for `#*.`, which removes everything before the first instance
     echo ${i##*/}
       > file.nii.gz
 
-There is also  `basename --`, which uses a different syntax to remove the directory path to keep only the file name
+There is also  `basename --`, which uses a different syntax to remove the directory path to keep only the file name. This is useful when you want to add a prefix to a processed file.
 
     echo $(basename -- "$i")
       > file.nii.gz
