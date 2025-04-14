@@ -131,13 +131,15 @@ When creating a new file based on parts of the existing file name, you can use t
 
 Example: Display a series of images on Display (they will open 1 at a time, and the next one will automatically open when you close the previous one)
 
-	for file in * ; do Display -gray -range 50 900 "${file:0:10}"*.mnc -label ../Template_labels_Left/"${file:0:10}"*.mnc ; done
+    for file in * ; 
+    do Display -gray -range 50 900 "${file:0:10}"*.mnc -label ../Template_labels_Left/"${file:0:10}"*.mnc ;
+    done
 
 Example: obtain the mean SUVR within a mask 
 File structure is [ID(7 character long)]/[ID+filetype]
 
 	for file in * ; 
-	do mincstats -mask ../WM_0.99_new.mnc -mask_binvalue 1 "${file:0:7}"/"${file:0:7}"-FEOBV-*avg_suv_autoreg_ST.mnc -mean ; 
+	do mincstats -mask ../WM_0.99_new.mnc -mask_binvalue 1 "${file:0:7}"/"${file:0:7}"*avg_suv_autoreg_ST.mnc -mean ; 
 	done
 
 
