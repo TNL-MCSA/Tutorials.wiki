@@ -9,11 +9,13 @@ More complete guides for RMINC are available:
 * [3D visualization](https://rawgit.com/Mouse-Imaging-Centre/RMINC/master/inst/documentation/RMINC_rgl.html)  
 * [Hierarchical visualization](https://rawgit.com/Mouse-Imaging-Centre/RMINC/master/inst/documentation/hierarchiesTutorial.html)  
 
-First, open a command prompt, launch MincTools, launch R and load RMINC:  
+First, open a command prompt, source MincTools and RMINC (if using the lab's computer) launch R, and load the RMINC library:  
 
-     source /opt/minc/1.9.18/minc-toolkit-config.sh #for TNL's computers
-     R
-     library(RMINC)
+     source /opt/minc/1.9.17/minc-toolkit-config.sh  
+     source /data/data05/vfonov/conda/etc/profile.d/conda.sh  
+     conda activate RMINC  
+     R  
+     library(RMINC)  
 
 ## Voxel-wise t-test
 
