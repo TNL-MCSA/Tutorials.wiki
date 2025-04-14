@@ -47,19 +47,19 @@ Dx | Age | Group | Sexe | MOCA| ID | FEOBV_blur6
 You may also use a mask to specifically perform your analyses within that region to make the multiple comparison correction less stringent.  
 Here is how the script for t-tests between preclinical (pre) and controls (ctl) looks like:
 
-     mask = "/home/minc/Desktop/PrevST_mask_ICV.mnc"
-     gf1 <- read.csv("/home/minc/Desktop/ScansAll/RMINC64.csv")
-     gf1$Group <- relevel(gf1$Group, ref="ctl")
+    mask = "/home/minc/Desktop/PrevST_mask_ICV.mnc"
+    gf1 <- read.csv("/home/minc/Desktop/ScansAll/RMINC64.csv")
+    gf1$Group <- relevel(gf1$Group, ref="ctl")
           #Setting the control group as the reference
-     vs1 <- mincLm(FEOBV_blur6 ~ Group + Age, mask=mask, gf1)
+    vs1 <- mincLm(FEOBV_blur6 ~ Group + Age, mask=mask, gf1)
           #Your model. The 3D image has to be the dependent variable. Here, we corrected for age.
-     vs1[is.na(vs1)] <- 0 
+    vs1[is.na(vs1)] <- 0 
           #Setting the "0" as "missing"
-     summary(vs1) 
+    summary(vs1) 
           #To get a summary of your linear model
-     mincFDR(vs1, mask=mask)
+    mincFDR(vs1, mask=mask)
           #perform FDR correction
-     mincWriteVolume(vs1,"/home/minc/Desktop/ScansAll/Results_24-07-17/t-test_6ctlvs3pre_agecor.mnc", "tvalue-GroupPre") 
+    mincWriteVolume(vs1,"/home/minc/Desktop/ScansAll/Results_24-07-17/t-test_6ctlvs3pre_agecor.mnc","tvalue-GroupPre") 
           #Creating a t-map - a 3D .mnc file with the t-values 
 
 The resulting file can then be used with MincTools.
