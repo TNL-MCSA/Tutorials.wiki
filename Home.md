@@ -8,7 +8,7 @@ Welcome to the TNL's tutorial wiki!
 5. [Distributing tasks to fully use computing power](https://github.com/TNL-MCSA/Tutorials/wiki/Distributing-tasks-to-fully-use-computing-power)
 
 ### Software to work from your own computer
-1. [X2Go & MobaXTerm] (https://github.com/TNL-MCSA/Tutorials/wiki/Connecting-to-the-lab's-computers-(MobaXTerm-&-X2Go))
+1. [X2Go & MobaXTerm](https://github.com/TNL-MCSA/Tutorials/wiki/Connecting-to-the-lab's-computers-(MobaXTerm-&-X2Go))
 2. [Installing & setting up a MincTools virtual machine on Windows](https://github.com/TNL-MCSA/Tutorials/wiki/Installing-&-setting-up-a-MincTools-virtual-machine-on-Windows)
 
 ### Statistics skills
