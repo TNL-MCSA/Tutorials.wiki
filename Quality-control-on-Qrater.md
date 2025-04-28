@@ -84,7 +84,7 @@ In this type of QC, PET images have been aligned with the corresponding MRI (red
 There is a large degree of heterogeneity between PET image types and subjects. Sometimes, the red line will be confusing since it will show the outline of the meninges instead of just the brain (the next image shows it well). 
 
 ### Amyloid-PET
-**Good **
+**Good**
 ![Capture d’écran 2025-04-28 131415](https://github.com/user-attachments/assets/d1c10838-10db-4b9d-bb32-0526f263d21d)
 Amyloid-PET positive images very easy to verify thanks to good contrasts between grey matter and CSF. However, beware of the meninges' contour circled in the screenshot. The inner red line follows the cortex, but the outer one is meningeal.  
 
