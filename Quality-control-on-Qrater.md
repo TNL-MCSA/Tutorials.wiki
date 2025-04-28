@@ -67,7 +67,7 @@ I recommend using the keybound options to QC:
 
 In this type of QC, we look at subjects' MRIs that have been warped to the standard template. They are generally not perfect, but they should match the contours of the template brain (in red).
  
-### # Good examples:   
+### Good examples:   
 ![MRI_good](https://github.com/user-attachments/assets/198c3e96-3086-4dff-afc7-8156113880cd)
 ![MRI_atrophy_good](https://github.com/user-attachments/assets/b9d9d2dd-8477-479e-b6ad-0d9f8dd7252c)
 
