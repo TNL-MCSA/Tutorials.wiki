@@ -86,19 +86,19 @@ There is a large degree of heterogeneity between PET image types and subjects. S
 ### Amyloid-PET
 **Good**
 ![Capture d’écran 2025-04-28 131415](https://github.com/user-attachments/assets/d1c10838-10db-4b9d-bb32-0526f263d21d)
-Amyloid-PET positive images very easy to verify thanks to good contrasts between grey matter and CSF. However, beware of the meninges' contour circled in the screenshot. The inner red line follows the cortex, but the outer one is meningeal.  
+Amyloid-PET positive images are very easy to verify thanks to good contrasts between grey matter and CSF. However, beware of the meninges' contour circled in the screenshot. The inner red line follows the cortex, but the outer one is meningeal.  
 
 ![good AB_neg](https://github.com/user-attachments/assets/95a4393a-a0b3-4c1a-b369-3a88a5d6eba9)
 Amyloid-PET negative images don't have a good signal in grey matter, so they are harder to judge. 
 
 **Bad**
 ![Bad_AB](https://github.com/user-attachments/assets/95108435-974b-489b-b2dd-528311b8d0c9)
-Ventricules cont match, neither does the occipital cortex. Maybe the wrong MRI was used.
+Ventricules don't match, nor does the occipital cortex. Maybe the wrong MRI was used.
 
 ### Tau-PET
 
 ![MK_good_neg](https://github.com/user-attachments/assets/674e1b77-ea3d-4d55-a915-920ff9362a43)
-MK negative usually have strong meningeal binding, making it easier to align with the outside of the brain. 
+MK negative images usually have strong meningeal binding, making it easier to align with the outside of the brain. 
 
 ![MK_good_neg_nomeninges](https://github.com/user-attachments/assets/4d9bc1b8-453f-40ab-bd9d-9cc527273a1c)
 Sometimes, MK has lower meningeal binding, and the assessment is more difficult due to low contrast. There is more guesswork, but this one looks good.  
@@ -107,4 +107,4 @@ Sometimes, MK has lower meningeal binding, and the assessment is more difficult 
 Tau-PET positive images are easier to judge, although the signal will be more localized than amyloid-PET.  
 
 ![MK_not_bad](https://github.com/user-attachments/assets/a2da1d3a-a1ce-48b0-aec2-0640e1f3e036)
-This one can be thought as bad because of the orbital bone, but that's actually bone binding that looks a little bit like cortical signal. It's actually a good registration.
+This one can be thought as bad because of the orbital bone, but that's actually bone binding that looks a little bit like cortical signal. It's a good registration.
