@@ -41,12 +41,12 @@ No matter the method to connect, you can next go to your web browser and go to Q
 
 Once on Qrater, things should look like this:   
 
-![Capture d’écran 2025-04-28 131152](https://github.com/user-attachments/assets/86499f6d-b573-4128-8f81-54851bc22b2c)
+![Capture d’écran 2025-04-28 131152](https://github.com/user-attachments/assets/84981aba-6dff-43d8-8faa-07cb12d53251)
 
 A bunch of image blocks with a couple of links. Before doing anything, you'll need to create an account (top right corner)  
 This account is independent from the BIC or the lab account.  
 When connected, Qrater automatically shows you only what you've done. Click on "All Raters" to see what the whole team did so far.  
-  
+
 ![Capture d’écran 2025-04-28 131344](https://github.com/user-attachments/assets/623be82e-bdf7-4f01-9a1b-6b0bad33416c)
 
 Regarding the different buttons for a given block: 
