@@ -21,3 +21,4 @@ Welcome to the TNL's tutorial wiki!
 1. [Neuropsych battery description](https://github.com/TNL-MCSA/Tutorials/wiki/Neuropsych-battery-description) 
 2. [Writing your (first) paper](https://github.com/TNL-MCSA/Tutorials/wiki/Writing-your-(first)-paper)
 3. [PET imaging training video](https://www.youtube.com/watch?v=apYaelKZPdI)
+4. [Image quality control on Qrater](https://github.com/TNL-MCSA/Tutorials/wiki/Quality-control-on-Qrater)
