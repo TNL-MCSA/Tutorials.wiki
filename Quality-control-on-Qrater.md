@@ -106,3 +106,5 @@ Sometimes, MK has lower meningeal binding, and the assessment is more difficult 
 ![good MK_pos](https://github.com/user-attachments/assets/d7847e7d-659e-4e1a-9a81-5d859ef7763e)
 Tau-PET positive images are easier to judge, although the signal will be more localized than amyloid-PET.  
 
+![MK_not_bad](https://github.com/user-attachments/assets/a2da1d3a-a1ce-48b0-aec2-0640e1f3e036)
+This one can be thought as bad because of the orbital bone, but that's actually bone binding that looks a little bit like cortical signal. It's actually a good registration.
