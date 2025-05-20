@@ -251,7 +251,20 @@ In this case, it contains IDs for 2 imaging modalities that were performed on a 
 ## 3 Advanced functions 
 
 ### 3.1 Grabbing information
-Coming soon
+
+The `grep` function allows us to specify the part of an output we want to see. For example, I had a sheet with all PET files. I needed to obtain the information about the frames from all of them. With mincheader, I determined that the line I was interested in always began with ' time = '
+
+     for I in $(cat MT6240.txt) ; do mincheader $i | grep ' time = '
+     
+As a result, we have a list of the lines containing the information.   
+![Screenshot from 2025-05-20 15-37-35](https://github.com/user-attachments/assets/a5177d9f-067f-4506-b47c-702f4171334d)
+
+However, in some cases, one line isn't enough. We can add information such as context for the dynamic PET images (-C), those that start with 6 seconds frames  
+
+     for I in $(cat MT6240.txt) ; do mincheader $i | grep -C 3 ' time = 0, 6,'
+
+The result isn't great as a list, but at least it gives all the information. 
+![Screenshot from 2025-05-20 16-50-25](https://github.com/user-attachments/assets/e3195e64-8894-404a-adb2-17f8690c8d03)
 
 ### 3.2 Running things in the background
 
