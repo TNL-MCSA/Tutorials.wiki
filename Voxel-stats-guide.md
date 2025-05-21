@@ -42,7 +42,8 @@ To tell MATLAB that this .xlsx file is what you'd like to use for the data table
 First, define your model with image type, the variables and role in your model (same as the lm() function in R), in addition to specifying which variables are images and which are categorical.  
 
 **Note:** You should use a mask that corresponds to the area you're interested in, such as:  
-* Grey matter(ish): `/data/data02/brandon/Templates/mni_adni/T1_brain_GM.mnc`  
+* Grey matter: `/data/data05/masks/miscellaneous/whole_cortex_cer_and_basal_ganglia_stuart.mnc`  
+* Cortex only: `/data/data05/masks/miscellaneous/whole_cortex_only_stuart.mnc` 
 * Whole brain (no CSF): `/data/data05/masks/miscellaneous/mni_adni_TissPrior_GM_WM_bin05_dilated_manual_fix.mnc`    
   
 **Note:** The “multivalueVariables” input should include all of the images in your model.  
