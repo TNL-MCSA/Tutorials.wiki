@@ -163,20 +163,20 @@ When you want to know how similar two images are, you can run `minccmp` to obtai
 
 ### 3.2 Calculating images
 
-We can also modify images by using simple mathematical formulas using the `mincmath` function. It allows to add, subtract, divide or multiply an image with another image or with a fixed value. For example, if I want to remove all of the voxels outside of the brain, I'd multiply a whole brain mask with an image. The whole brain mask is made of 1s inside the brain, and 0s outside of it, so a multiplication simply nullifies everything outside.  
+We can also modify images by using simple mathematical formulas using the `mincmath` function. It allows to add, subtract, divide or multiply an image with another image or with a fixed value. For example, if I want to remove all of the voxels outside of the brain, I'd multiply a whole brain mask with an image. The whole brain mask is made of 1s inside the brain, and 0s outside of it, so a multiplication simply nullifies everything outside. Always include -float in mathematical operations to increase precision.   
 
-     mincmath -mult PETfile.mnc mask.mnc masked_PET.mnc
+     mincmath -float -mult PETfile.mnc mask.mnc masked_PET.mnc
 
 You can use this function to perform many simple operations as well as making boolean tests (i.e. does X voxel fits y criteria?). For example:
 
-     mincmath -gt -const 1.5 PETfile.mnc PETmask.mnc
+     mincmath -float -gt -const 1.5 PETfile.mnc PETmask.mnc
 
 -gt stands for greater than. You also have -eq (equal to), -ge (greater or equal to) as well as -lt and -le (lower than and lower or equal to)  
 The -const option is used when you want to input a number rather than an image file. Here, I wanted to set the threshold at a fixed value of 1.5.
 The resulting image will be a mask where all voxels that have a value of 1 have a value > 1.5 in the PET image.  
 This also works with images:
 
-     mincmath -gt image1.mnc image2.mnc 2_gt_than_1.mnc
+     mincmath -float -gt image1.mnc image2.mnc 2_gt_than_1.mnc
 
 The resulting mask will correspond to voxels where image2 > image1
 
