@@ -76,7 +76,7 @@ Here, the loop does 5 things:
 Then, we run all of the scripts in a loop using SLURM:
 
      for i in shell/* ; 
-     do sbatch --cpus-per-task=8 --mem=64G --exclude="" -o logs/${i:6:16}_log.out -e errors/${i:6:16}_error.out $i
+     do sbatch --cpus-per-task=4 --mem=12G --time=8:00:00 --exclude="" -o logs/${i:6:16}_log.out -e errors/${i:6:16}_error.out $i
      ; done
 
 For lighter tasks, you can also run them with less CPU per task, but since ASHS runs with parallel built-in, it's better with more than 1 CPU.  
