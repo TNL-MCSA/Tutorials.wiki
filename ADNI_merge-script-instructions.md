@@ -40,9 +40,10 @@ In the example configs, `loni_dir` points to a placeholder folder: change it to 
 
 Everything about your project goes in a small R file, the config. You never need to edit adni_merge.R itself. Start from the example closest to your project:
 
-cp configs/amyloid_pet.R ~/my_project/my_config.R
-other examples: mri_own_pipeline.R, plasma.R, longitudinal_cognition.R, tau_amygdala.R
-
+   ```
+   cp ~/tools/adni_merge/configs/amyloid_pet.R ~/my_project/my_config.R
+   # other examples: mri_own_pipeline.R, plasma.R, longitudinal_cognition.R, tau_amygdala.R
+   ```
 
 A config looks like this:
 ```
@@ -102,7 +103,7 @@ The rule decides which record is picked:
 Rscript /path/to/adni_merge/adni_merge.R my_config.R
 ```
 
-It takes seconds to a minute. In your output folder you get the merged table (`my_project_merged_<date>.csv`), a report (`my_project_report.txt`), a dictionary describing every column (`my_project_dictionary.csv`), and a copy of your config.
+It takes seconds to a minute. In your output folder you get the merged table (`my_project_merged_<date>.csv`), a report (`my_project_report.txt`), a dictionary describing every column (`my_project_dictionary.csv`), and a copy of your config. out_dir and loni_dir can be full paths. A relative path like output is relative to the folder you run the command from.
 
 I recommend reading the report before using the table. It says which date column was used for each table, how many duplicate records were dropped, how many anchor rows found a match and how far away the matches are. It also lists any warning (search for WARNING). A low match rate is usually a window that's too narrow, or a table that doesn't cover your participants or years.
 
