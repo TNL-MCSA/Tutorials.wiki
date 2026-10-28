@@ -45,26 +45,26 @@ other examples: mri_own_pipeline.R, plasma.R, longitudinal_cognition.R, tau_amyg
 
 
 A config looks like this:
+```
+CONFIG <- list(
+  project  = "my_project",                  # name of the output files
+  loni_dir = "/path/to/LONI/downloads",
+  out_dir  = "output",
 
-     CONFIG <- list(
-     project = “my_project”, # name of the output files
-     loni_dir = “/path/to/LONI/downloads”,
-     out_dir = “output”,
+  anchor = list(
+    name  = "amy",                          # anchor columns become amy_COLUMN
+    table = "UCBERKELEY_AMY_6MM",           # a LONI table...
+    # file = "/path/to/my_file.csv",        # ...or your own csv instead of table
+    date  = "SCANDATE"
+  ),
 
-     anchor = list(
-     name  = "amy",                          # anchor columns become amy_COLUMN
-     table = "UCBERKELEY_AMY_6MM",           # a LONI table...
-     # file = "/path/to/my_file.csv",        # ...or your own csv instead of table
-     date  = "SCANDATE"
-     ),
-
-     sheets = list(
-     mmse = list(table = “MMSE”, window_days = 180),
-     dx = list(table = “DXSUM”, window_days = 365, date = “EXAMDATE”),
-     apoe = list(table = “APOERES”, rule = “once”)
-     )
-     )
-
+  sheets = list(
+    mmse = list(table = "MMSE",    window_days = 180),
+    dx   = list(table = "DXSUM",   window_days = 365, date = "EXAMDATE"),
+    apoe = list(table = "APOERES", rule = "once")
+  )
+)
+```
 
 ### 3.1 The anchor
 
@@ -98,9 +98,9 @@ The rule decides which record is picked:
 `window_days` is the maximum distance allowed (365 by default). Records farther away are not attached, but you still get the distance to the nearest one in `<name>_gap_days`. So you can see what a wider window would add without rerunning. A positive gap means the record is after the anchor date.
 
 ## 4. Running it and checking the report
-
+```
 Rscript /path/to/adni_merge/adni_merge.R my_config.R
-
+```
 
 It takes seconds to a minute. In your output folder you get the merged table (`my_project_merged_<date>.csv`), a report (`my_project_report.txt`), a dictionary describing every column (`my_project_dictionary.csv`), and a copy of your config.
 
@@ -110,13 +110,13 @@ I recommend reading the report before using the table. It says which date column
 
 The tool was written so that an LLM can adapt it. Give it:
 
-1. README_FOR_LLM.md and adni_merge.R from the repository
+1. README_FOR_LLM.md and adni_merge.R from adni_merge.zip
 2. the example config closest to your project
 3. the first line (header) of each csv you want to use, so it uses the real column names
 
 Then ask, for example: "I use the ADNI merging tool described in README_FOR_LLM.md. Write a config where my rows are [anchor and date column], attaching [tables] with [windows, or choose sensible ones and explain why]. Here are the headers: [paste]. Do not invent column names."
 
-Always run what it gives you and read the report: an LLM can easily pick a plausible but wrong date column. If you need your own derived variables, they go in the config (`custom`), not in adni_merge.R. If you think the script itself should change, tell me or run the tests after your change (`Rscript tests/run_tests.R`).
+Always run what it gives you and read the report: an LLM can easily pick a plausible but wrong date column. If you need your own derived variables, they go in the config (`custom`), not in adni_merge.R. If you think the script itself should change, tell me or run the tests after your change (from inside the adni_merge folder: Rscript tests/run_tests.R).
 
 ## 6. Common problems
 
@@ -124,6 +124,8 @@ If it stops with "cannot find ... Available columns", a column name in your conf
 
 Matching is by date, not by visit code (VISCODE and VISCODE2 are kept as columns if you need them). Table and column names sometimes change between ADNI releases, so check DATADIC if a config that used to work stops finding a column.
 
-Rscript adni_merge/adni_merge.R my_config.R # run
-grep WARNING output/my_project_report.txt # anything to check
-Rscript adni_merge/tests/run_tests.R # after changing adni_merge.R
+```
+Rscript ~/tools/adni_merge/adni_merge.R my_config.R      # run
+grep WARNING output/my_project_report.txt                # anything to check
+cd ~/tools/adni_merge && Rscript tests/run_tests.R       # after changing adni_merge.R
+```
