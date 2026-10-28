@@ -1,6 +1,6 @@
 # Merging ADNI tables with adni_merge
 
-This page shows how to attach ADNI (LONI) tables to your own rows (scans, blood draws, visits...) by date, without writing a new merge script for each project.
+This page shows how to attach ADNI (LONI) tables to your own rows (scans, blood draws, visits...) by date, without writing a new merge script for each project. The merge script and readme (adni_merge.zip) are in <> Code
 
 ## Table of contents
 
