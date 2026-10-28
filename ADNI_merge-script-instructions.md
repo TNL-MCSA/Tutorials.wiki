@@ -26,10 +26,15 @@ It also adds a few things you would otherwise compute yourself: age at the ancho
 
 You need R and the data.table package (already on anton). Put your LONI downloads in one folder and keep the names LONI gives them, e.g. MMSE_27Oct2026.csv. If there are several downloads of the same table, the most recent one is used. Also download DATADIC: the script uses it to describe every column.
 
-git clone [repository URL]
-cd adni_merge
-ls configs # example configs to start from
+The script, the example configs and README_FOR_LLM.md are in adni_merge.zip, in the Code tab of this repository. Download it, or get it from the command line:
 
+```
+git clone https://github.com/TNL-MCSA/Tutorials.git
+unzip Tutorials/adni_merge.zip -d ~/tools     # creates ~/tools/adni_merge
+ls ~/tools/adni_merge/configs                 # example configs to start from
+```
+
+In the example configs, `loni_dir` points to a placeholder folder: change it to wherever your LONI downloads are.
 
 ## 3. Writing your config
 
@@ -41,23 +46,24 @@ other examples: mri_own_pipeline.R, plasma.R, longitudinal_cognition.R, tau_amyg
 
 A config looks like this:
 
-CONFIG <- list(
-project = “my_project”, # name of the output files
-loni_dir = “/path/to/LONI/downloads”,
-out_dir = “output”,
+     CONFIG <- list(
+     project = “my_project”, # name of the output files
+     loni_dir = “/path/to/LONI/downloads”,
+     out_dir = “output”,
 
-anchor = list(
-name = “amy”, # anchor columns become amy_<column>
-table = “UCBERKELEY_AMY_6MM”, # a LONI table, or file = “my_file.csv”
-date = “SCANDATE”
-),
+     anchor = list(
+     name  = "amy",                          # anchor columns become amy_COLUMN
+     table = "UCBERKELEY_AMY_6MM",           # a LONI table...
+     # file = "/path/to/my_file.csv",        # ...or your own csv instead of table
+     date  = "SCANDATE"
+     ),
 
-sheets = list(
-mmse = list(table = “MMSE”, window_days = 180),
-dx = list(table = “DXSUM”, window_days = 365, date = “EXAMDATE”),
-apoe = list(table = “APOERES”, rule = “once”)
-)
-)
+     sheets = list(
+     mmse = list(table = “MMSE”, window_days = 180),
+     dx = list(table = “DXSUM”, window_days = 365, date = “EXAMDATE”),
+     apoe = list(table = “APOERES”, rule = “once”)
+     )
+     )
 
 
 ### 3.1 The anchor
