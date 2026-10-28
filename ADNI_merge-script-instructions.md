@@ -6,10 +6,10 @@ This page shows how to attach ADNI (LONI) tables to your own rows (scans, blood 
 
 1. What adni_merge does
 2. Getting started
-3. Writing your config
-   3.1 The anchor
-   3.2 Attaching tables
-   3.3 Choosing a rule and a window
+3. Writing your config  
+   3.1 The anchor  
+   3.2 Attaching tables  
+   3.3 Choosing a rule and a window  
 4. Running it and checking the report
 5. Asking an LLM to write your config
 6. Common problems
